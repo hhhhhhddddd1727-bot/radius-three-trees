@@ -1,0 +1,940 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Induced radius-three trees with one hub per branch in triangle-free graphs}
+\author{Alex Chen}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(T(k,m)\) be obtained by subdividing each edge of a \(k\)-leaf
+star once and then attaching \(m\) leaves to each former leaf.
+For every \(k\ge 3\) and \(m\ge 2\), the triangle-free graphs with
+no induced copy of \(T(k,m)\) have bounded chromatic number.
+We first bound the chromatic number of each radius-two ball using
+a neighborhood-shattering bound and finite sampling. We then
+enlarge separated complete bipartite subgraphs and color the union
+of their closed neighborhoods by induction on the number of
+extension-contact patterns seen by a vertex. Iterating separated
+packings provides the induced branches.
+\end{abstract}
+
+\section{Introduction and preliminaries}
+
+The Gy\'arf\'as--Sumner conjecture \cite{gyarfas1975,sumner1981}
+asserts that, for every fixed tree \(T\) and positive integer \(u\),
+the graphs with clique number at most \(u\) and with no induced copy
+of \(T\) have bounded chromatic number. Kierstead and Penrice
+\cite{kierstead-penrice1994} proved the conjecture for trees of radius
+at most two. We consider \(u=2\) and the following family of
+radius-three trees.
+
+\begin{definition}\label{def:target}
+For \(k\ge 3\) and \(m\ge 2\), let \(T(k,m)\) be the tree obtained from
+a root \(v\) by adding \(k\) paths \(v p_i w_i\) of length two, disjoint
+away from \(v\), and attaching \(m\) new leaves to each \(w_i\).
+We call \(p_i\) the parent of the hub \(w_i\). A branch at \(v\) is one
+such path together with its hub's \(m\) leaves, and it is induced if
+these vertices induce just the indicated edges.
+\end{definition}
+
+Extending this construction to \(k=2\) gives a caterpillar whose
+two branching vertices are at distance four. This case is covered
+by the earlier work of Chudnovsky, Scott, and Seymour on caterpillars
+with distant branching vertices \cite{chudnovsky-scott-seymour2020}.
+The following theorem proves the triangle-free case for \(T(k,m)\)
+with \(k\ge 3\).
+
+\begin{theorem}\label{thm:main}
+For all integers \(k\ge 3\) and \(m\ge 2\), there is a constant
+\(K(k,m)\) such that every triangle-free graph of chromatic number greater
+than \(K(k,m)\) contains an induced \(T(k,m)\).
+\end{theorem}
+
+Theorem~\ref{thm:main} also applies to any fixed tree that has a
+rooting of height at most three in which every child of the root
+has at most one child. Use one branch per child of the root, choose
+\(m\) large enough for the greatest number of leaves required at a
+hub, and delete the unused vertices. This family is a proper
+subclass of the trees of radius at most three. In \(T(k,m)\) the
+vertices of degree at least three are independent, and the same
+property holds in every induced subgraph. The complete binary tree
+of height three has radius three, since its root is within distance
+three of every vertex and two leaves in different root branches
+are at distance six. It has adjacent vertices of degree three at
+depths one and two.
+
+All graphs in the proof are simple and finite. We write \(\chi(G)\)
+for the chromatic number of \(G\) and \(G[U]\) for its induced subgraph
+on a set \(U\). The open neighborhood of \(v\) is \(N_G(v)\). For
+\(U\subseteq V(G)\) put
+\[
+N_G(U)=\bigcup_{v\in U}N_G(v),\qquad N_G[U]=U\cup N_G(U).
+\]
+We write \(N_G[v]=N_G[\{v\}]\) and omit the subscript when the graph is
+clear. A vertex \emph{touches} a set if it has a neighbor in it.
+Disjoint sets are \emph{anticomplete} if no edge joins them.
+Path lengths count edges. The distance between two nonempty sets is
+the minimum distance between their vertices, with distance infinite
+if no path joins the sets. Write \(N_2(v)\) for the vertices at
+distance exactly two from \(v\) and \(B_2(v)\) for the vertices at
+distance at most two. A graph is \(T\)-free if it has no induced copy
+of \(T\).
+
+We use the following elementary coloring facts. A union of induced
+subgraphs of chromatic numbers at most \(c_1,\ldots,c_\ell\) can be
+colored with \(\sum_i c_i\) colors, by assigning each vertex to one
+set and using disjoint palettes. If the edge sets of graphs on the
+same vertices cover the edges of a graph, a tuple of their proper
+colors gives a proper coloring of that graph. A graph whose every
+nonempty induced subgraph has average degree at most an integer \(q\)
+is \((q+1)\)-colorable. Indeed, one can successively remove a vertex
+of degree at most \(q\) and color in reverse order. In particular,
+if each edge can be charged to an endpoint with at most \(b\)
+charges per vertex, the graph is \((2b+1)\)-colorable, since the
+charge bound also bounds the number of edges in each induced
+subgraph. A triangle-free graph has independent open neighborhoods.
+
+\begin{lemma}[Overlapping covers]\label{lem:overlap}
+Let \(a,b\) be positive integers. Suppose \(V(H)=\bigcup_i U_i\) and,
+for each \(i\), the graph \(H[U_i]\) is \(b\)-colorable and every
+vertex of \(U_i\) has at most \(a-1\) neighbors in \(V(H)\setminus U_i\).
+Then \(\chi(H)\le ab\).
+\end{lemma}
+
+\begin{proof}
+Take a finite ordered subcover and let
+\(F_i=U_i\setminus\bigcup_{j<i}U_j\). Give each \(F_i\) a proper
+coloring with colors \(1,\ldots,b\). Reserve a group of \(a\) colors
+for each such color. Process the \(F_i\) in decreasing order of \(i\).
+Each \(v\in F_i\) has at most \(a-1\) neighbors in the already
+processed sets, since these sets are disjoint from \(U_i\).
+Choose a color for \(v\) in its group that avoids those neighbors.
+Adjacent vertices in \(F_i\) use different groups.
+\end{proof}
+
+\section{Induced tree embeddings without a large biclique}
+
+\begin{lemma}\label{lem:sparse}
+For every fixed tree \(F\) and integer \(s\ge 2\), there is an integer
+\(\delta(F,s)\) such that every nonempty graph of minimum degree at
+least \(\delta(F,s)\) with no \(K_{s,s}\) subgraph contains an
+induced \(F\). Thus the \(F\)-free graphs with no \(K_{s,s}\) subgraph
+have chromatic number at most \(D(F,s)=\delta(F,s)\).
+\end{lemma}
+
+\begin{proof}
+If \(F\) has one vertex, take \(\delta(F,s)=1\). Otherwise write
+\(q=\binom{|V(F)|}{2}\) and set
+\[
+\eta=\frac1{4q},\qquad
+B=(s-1)(2/\eta)^s,\qquad
+\delta=\left\lceil\max\{2s/\eta,\,4q(B+1)\}\right\rceil .
+\]
+Fix a graph \(G\) as in the first assertion, with minimum degree at
+least \(\delta\). For a vertex \(v\) of degree \(e\), call \(z\)
+bad for \(v\) if \(|N(z)\cap N(v)|\ge \eta e\).
+Put \(j=\lceil\eta e\rceil\ge 2s\). Every \(s\)-subset of \(N(v)\)
+has at most \(s-1\) common neighbors in \(G\), since \(s\) common
+neighbors would give a \(K_{s,s}\) subgraph. Those common neighbors
+are disjoint from the subset because \(G\) has no loops. Counting
+pairs of a bad vertex and an \(s\)-subset of its common
+neighborhood with \(v\) bounds the number of bad vertices by
+\[
+(s-1)\frac{\binom{e}{s}}{\binom{j}{s}}
+\le (s-1)(2/\eta)^s=B.
+\]
+In the ratio of falling products, each numerator factor is at
+most \(e\) and each denominator factor is at least
+\(\eta e-(s-1)\ge \eta e/2\).
+
+Root \(F\) at any vertex. Sample a map to \(G\) by choosing the
+root image with probability proportional to its degree, and then
+choosing each child's image uniformly from the neighbors of its
+parent's image, using a fresh random choice at each step.
+The probability of any edge-preserving map \(f\) is
+\[
+\frac1{\sum_{v\in V(G)}\deg_G(v)}
+\prod_{w\in V(F)}\deg_G(f(w))^{\,1-\deg_F(w)} .
+\]
+Indeed, the root has \(\deg_F(w)\) children and contributes the
+degree factor from the initial choice, and each other vertex has
+\(\deg_F(w)-1\) children. The expression is independent of the
+root. It follows by rooting \(F\) at a path endpoint that the images
+along any path in \(F\) have the distribution of a stationary
+random walk on \(G\). This walk is reversible since, for an edge
+\(u v\), the one-step stationary probabilities of \(u,v\) and \(v,u\)
+are both \(1/\sum_w\deg_G(w)\). From any starting vertex, the
+probability of being at a specified vertex after any positive number
+of steps is at most \(1/\delta\), by conditioning on the last step.
+
+For any two distinct vertices of \(F\), let \(X_0,\ldots,X_\ell\)
+be their path images. The probability that \(X_0=X_\ell\) is at
+most \(1/\delta\). If \(\ell\ge 2\), condition on \(X_{\ell-1}=v\).
+The reversed walk runs for \(\ell-1\ge 1\) steps to \(X_0\), so
+the conditional probability that \(X_0\) is bad for \(v\) is at
+most \(B/\delta\). When \(X_0\) is good for \(v\), the last step
+makes \(X_\ell\) adjacent to \(X_0\) with probability at most \(\eta\).
+The probability of a collision or an unwanted edge is therefore
+at most
+\[
+q\left(\eta+\frac{B+1}{\delta}\right)\le \frac12.
+\]
+Some map is injective and has no unwanted edge, giving an induced
+\(F\).
+
+If a graph has chromatic number greater than \(\delta(F,s)\), take
+an induced subgraph minimal by vertex inclusion with that property.
+Every vertex in it has degree at least \(\delta(F,s)\). A vertex
+of smaller degree could be added back to a
+\(\delta(F,s)\)-coloring after its removal. The first assertion
+applies if the graph has no \(K_{s,s}\) subgraph.
+\end{proof}
+
+\section{Chromatic bounds for radius-two balls}
+
+Throughout the rest of the proof fix \(k\ge 3\) and \(m\ge 2\), and
+assume that \(G\) is triangle-free and \(T(k,m)\)-free.
+
+\begin{definition}
+A family of sets \(\mathcal R\) \emph{shatters} a set \(A\) if
+\(\{R\cap A:R\in\mathcal R\}=2^A\). Each such intersection
+is called a trace on \(A\).
+\end{definition}
+
+\begin{lemma}\label{lem:traces}
+Put \(d_0=k+1+\lceil\log_2 m\rceil\) and
+\[
+P(r)=\sum_{j=0}^{d_0}\binom rj .
+\]
+The open neighborhoods of \(G\) shatter no set of size \(d_0+1\)
+and have at most \(P(r)\) traces on any \(r\)-vertex set. Consequently,
+for sets \(F\subseteq V(G)\) with \(|F|=h\), the ranges \(N_G(F)\)
+have at most \(P(r)^h\) traces on any \(r\)-vertex set.
+\end{lemma}
+
+\begin{proof}
+Suppose that the open neighborhoods shatter a set \(A\) of size
+\(d_0+1\). Some vertex sees every vertex of \(A\), so \(A\) is
+independent. Use \(k+1\) of its vertices as a root \(v\) and hubs
+\(w_1,\ldots,w_k\). Reserve a vertex \(u\in A\) and use the remaining
+\(\lceil\log_2 m\rceil\) vertices as a set \(B\).
+For each \(i\), choose a parent whose trace on \(A\) is
+\(\{u,v,w_i\}\), and choose \(m\) leaves with traces
+\(\{u,w_i\}\cup B_j\), using distinct subsets \(B_j\subseteq B\).
+There are at least \(m\) such subsets. All the prescribed traces
+are distinct and contain \(u\). The chosen witnesses thus lie
+outside \(A\) and are pairwise nonadjacent, as they belong to
+\(N_G(u)\). The edges between the witnesses and the chosen
+vertices of \(A\) are exactly those of \(T(k,m)\), a contradiction.
+
+For the trace bound, consider any family on an \(r\)-element set
+with no shattered \((d+1)\)-element set. Project away one element,
+forming a family of all projections and a subfamily of projections
+that occur both with and without the removed element. The original
+family has size equal to the sum of the two sizes. The first
+family shatters no \((d+1)\)-element set. The second shatters no
+\(d\)-element set, since adjoining the removed element would
+give a shattered \((d+1)\)-element set in the original family.
+Induction on \(r\) and Pascal's identity give
+\(\sum_{j=0}^d\binom rj\), using the cases \(r=0\) and \(d=0\),
+when there is at most one member. We use \(\binom rj=0\) for
+\(j>r\). Apply this bound with \(d=d_0\) to the family of
+neighborhood traces. The trace of \(N_G(F)\) is a union of
+\(h\) such traces, giving the last bound.
+\end{proof}
+
+\begin{lemma}[Finite sampling]\label{lem:sampling}
+Let a family of ranges on a finite ground set have at most \(g(r)\)
+traces on every set of at most \(r\) elements. Let \(0<\varepsilon<1\)
+and choose \(n\) with
+\[
+n\varepsilon\ge 8,\qquad 2g(2n)2^{-\varepsilon n/2}<1.
+\]
+For any probability distribution on the ground set, some set of
+at most \(n\) elements meets every range of mass at least
+\(\varepsilon\).
+\end{lemma}
+
+\begin{proof}
+Draw two independent samples of \(n\) positions each, with
+replacement. If the first sample misses a range of mass at least
+\(\varepsilon\), choose one missed range by a fixed rule. Conditional
+on the first sample, the number \(Y\) of hits in the second has
+mean \(\mu\ge n\varepsilon\) and variance at most \(\mu\).
+By the second-moment bound,
+\[
+\Pr(Y<n\varepsilon/2)\le \Pr(|Y-\mu|\ge\mu/2)
+\le 4/\mu\le 1/2.
+\]
+Thus the probability of missing a range of mass at least
+\(\varepsilon\) is at most twice the probability that some range
+misses the first sample and hits at least \(n\varepsilon/2\)
+positions of the second.
+
+Equivalently, draw \(2n\) positions independently and split them
+uniformly into two groups of \(n\) positions each. Conditional
+on the draws, there are at most \(g(2n)\) traces on the positions,
+since repetitions duplicate membership. If a trace has \(j\)
+positions with \(n\varepsilon/2\le j\le n\), the probability it
+lies entirely in the second group is
+\(\prod_{i=0}^{j-1}(n-i)/(2n-i)\le 2^{-j}\).
+For \(j>n\) the probability is zero. A union bound gives failure
+probability at most \(2g(2n)2^{-n\varepsilon/2}<1\). The set of
+elements drawn in a successful first sample has the required size.
+\end{proof}
+
+\begin{lemma}[A finite minimax consequence]\label{lem:minimax}
+Let \(\mathcal R\) be a nonempty family of ranges as in
+Lemma~\ref{lem:sampling}. If no set of at most \(n\) elements
+meets every range, there is a probability distribution on
+\(\mathcal R\) under which every element belongs to a sampled
+range with probability at most \(\varepsilon\).
+\end{lemma}
+
+\begin{proof}
+In the finite zero-sum game with payoff \(1\) for membership and
+\(0\) otherwise, the vertex player maximizes the payoff and the
+range player minimizes it. The required implication of minimax
+can be seen directly. Consider the convex hull of the membership
+vectors of the ranges. If it contains no vector with all
+coordinates at most \(\varepsilon\), minimize
+\(\sum_z(\max\{p_z-\varepsilon,0\})^2\) over this hull, obtaining
+\(p^*\). Let \(w_z=\max\{p^*_z-\varepsilon,0\}\). These weights
+are nonnegative and at least one is positive. The directional
+derivative toward any hull point \(p\) is nonnegative, so
+\(\sum_z w_z p_z\ge\sum_z w_z p^*_z>\varepsilon\sum_z w_z\).
+The normalized weights then give a distribution on the ground
+set for which every range has mass greater than \(\varepsilon\).
+Lemma~\ref{lem:sampling} gives a set of at most \(n\) elements
+meeting all ranges, a contradiction. A hull point with all
+coordinates at most \(\varepsilon\) gives the required mixture.
+\end{proof}
+
+\begin{proposition}\label{prop:balls}
+There is an integer \(c=c(k,m)\) with \(\chi(G[B_2(v)])\le c\)
+for every vertex \(v\).
+\end{proposition}
+
+\begin{proof}
+Set \(h_0=m+1\), \(\varepsilon=1/(2k(k-1)(m+2))\), and take
+\(n\) as in Lemma~\ref{lem:sampling} with \(g(r)=P(r)^{h_0}\).
+Such an \(n\) exists since \(g\) grows at most polynomially.
+Fix \(v\), put \(Y=N_2(v)\), and suppose \(\chi(G[Y])>n+m\).
+For any set of at most \(n\) vertices, deleting their open
+neighborhoods from \(Y\) costs at most \(n\) colors. The
+remaining induced graph has chromatic number greater than \(m\),
+so it has a vertex of degree at least \(m\). Its neighborhood
+is independent and provides an induced star with \(m\) leaves.
+
+Let \(\mathcal F\) be the family of all such stars in \(Y\).
+The preceding argument shows that no set of at most \(n\)
+vertices meets all the ranges \(N_G(F)\) for \(F\in\mathcal F\).
+Lemmas~\ref{lem:traces} and~\ref{lem:minimax} give a distribution
+on the ranges with each vertex in a sampled range with
+probability at most \(\varepsilon\). Choose one representative
+star per range to obtain a distribution on \(\mathcal F\).
+Each star has a unique hub since \(m\ge 2\). Designate a parent
+in \(N_G(v)\) adjacent to the hub of each star, possible because
+the hub lies in \(Y\).
+
+Sample \(k\) stars independently, using their designated parents.
+For distinct samples \(i,j\), conditional on the star and parent
+of sample \(i\), the probability that the star of sample \(j\)
+has a vertex adjacent to a given one of those \(m+2\) vertices
+is at most \(\varepsilon\). The probability of any such adjacency
+is at most \(k(k-1)(m+2)\varepsilon=1/2\). Take an outcome with
+no such adjacency. Its stars are pairwise anticomplete and
+disjoint. If two shared a vertex, an edge of either star incident
+with that vertex would join the two stars. The parents are
+distinct because a parent sees its own hub and misses the other
+stars. They are independent in \(N_G(v)\). Each parent misses
+its own hub's leaves by triangle-freeness, and \(v\) misses
+every star since the stars lie in \(Y\). The resulting graph is
+an induced \(T(k,m)\). This contradiction gives
+\(\chi(G[Y])\le n+m\), so \(c=n+m+2\) works.
+\end{proof}
+
+\section{Rich biclique extensions and separated packings}
+
+Set \(s=\max\{2,3m-2\}\), \(t=k-1\), and \(C=2sc\), with \(c\)
+from Proposition~\ref{prop:balls}. We use
+\[
+s\ge m,\qquad s-2(m-1)\ge m,\qquad s-(m-1)\ge m .
+\]
+These inequalities hold also for \(m=2\), when \(s=4\).
+Distances, neighborhoods and richness in Sections 4--6 are
+always measured in the fixed graph \(G\).
+
+\begin{definition}
+A \emph{seed} is the vertex set \(S\) of an induced \(K_{s,s}\).
+A \emph{port} of \(S\) is a vertex outside \(S\) touching \(S\).
+It is \emph{rich} to \(S\) if it has at least \(m\) neighbors
+there. The \emph{rich extension} \(Q(S)\) is \(S\) together with
+all ports rich to \(S\). A family of seeds is \emph{separated}
+if the distance between any two of them is at least three.
+\end{definition}
+
+Any port touches just one side of its seed, since two neighbors
+on opposite sides would form a triangle with it. In a separated
+family the closed seed neighborhoods are pairwise disjoint.
+We label each of their vertices by its unique seed index.
+A seed vertex has no neighbor in a foreign closed seed
+neighborhood, by separation.
+
+\begin{lemma}\label{lem:ready}
+For each seed \(S\), the graph \(G[Q(S)]\) has minimum degree
+at least \(m\) and \(\chi(G[N_G[Q(S)]])\le C\).
+If \(x\) lies outside \(Q(S)\) and touches it, there is an induced
+branch at \(x\) with all other vertices in \(Q(S)\).
+Given a specified neighbor \(y\) of \(x\) outside \(Q(S)\),
+the non-root vertices of the branch can all be chosen to miss \(y\).
+\end{lemma}
+
+\begin{proof}
+The seed gives degree at least \(s\) to its own vertices and
+at least \(m\) to the rich ports. Every vertex of \(N_G[Q(S)]\)
+is at distance at most two from some vertex of \(S\). Color
+the union of those \(2s\) balls at cost at most \(2sc=C\).
+
+Write \(S=A\cup B\) with sides \(A,B\). Every vertex outside
+\(Q(S)\) has at most \(m-1\) neighbors in \(S\). First suppose
+\(x\) sees \(u\in A\), interchanging the sides if needed.
+Use \(u\) as parent. The vertex \(x\) misses \(B\), and
+we can choose a hub \(w\in B\) missed by \(y\), since
+\(s>m-1\). At least \(s-2(m-1)\ge m\) vertices of \(A\) miss
+both \(x\) and \(y\), so choose \(m\) of them as leaves.
+All see \(w\), and they and \(u\) are independent in \(A\).
+The vertex \(y\) misses \(u\), since \(y,u\in N_G(x)\).
+
+If \(x\) misses \(S\), use as parent a rich port \(p\) adjacent
+to \(x\). The vertices \(p,y\) are nonadjacent by triangle-freeness.
+Among the at least \(m\) seed neighbors of \(p\), choose a hub
+\(w\) missed by \(y\). Choose \(m\) leaves in the side opposite
+\(w\) missed by \(y\), using \(s-(m-1)\ge m\).
+They see \(w\), are independent, and miss \(p\) because \(p\)
+touches only the side containing \(w\). The hub and leaves
+miss \(x\) since they are in \(S\). Both constructions work
+without a specified \(y\) by omitting the conditions involving it.
+\end{proof}
+
+\begin{lemma}\label{lem:labelgraph}
+Put \(b_0=(k-1)(3k-5)+1\) and \(L=1+2s(b_0-1)\).
+For a separated family \(\{S_i\}\), the graph on its indices
+in which \(ij\) is an edge if \(Q(S_i)\) and \(Q(S_j)\) have
+an edge between them has maximum degree at most \(2s(b_0-1)\).
+Thus the extensions split into at most \(L\) pairwise
+anticomplete subfamilies.
+\end{lemma}
+
+\begin{proof}
+A vertex \(x\) can be at distance exactly two from at most \(t\)
+seeds in a separated family. In fact, from each such seed
+choose a path \(x p_i w_i\) with \(w_i\in S_i\), and choose
+\(m\) leaves for \(w_i\) in its opposite side. The root misses
+all these seeds by distance. The parents are independent
+as neighbors of \(x\), and they are distinct and miss the
+other seeds by separation. Each parent misses its own leaves
+by triangle-freeness. The leaves of a branch are independent,
+and the seeds are pairwise anticomplete. With \(k\) seeds
+these branches give the forbidden tree. In particular a port
+of one seed has neighbors in at most \(t\) foreign closed
+seed neighborhoods: an edge to one would put it at distance
+exactly two from that seed.
+
+Fix an index \(i\) and a vertex \(u\in S_i\). Suppose that
+there are \(b_0\) distinct foreign indices \(j\) with edges
+\(x_j y_j\), where \(x_j\) is a rich port of \(S_i\) adjacent
+to \(u\) and \(y_j\) is a rich port of \(S_j\). On these
+indices make a conflict graph by joining \(j\) to \(\ell\)
+if \(y_jy_\ell\), \(x_jy_\ell\), or \(x_\ell y_j\) is an
+edge in \(G\). The port \(x_j\) sees at most \(t-1=k-2\)
+wrong hub labels, since it sees label \(j\). The graph of
+edges between the hubs \(y_j\) has maximum degree at most
+\(k-2\), since each hub already sees label \(i\) and the hubs
+have distinct labels. Thus on any set of \(u_0\) indices the
+conflict graph has at most
+\((k-2)u_0+(k-2)u_0/2\) edges and average degree at most
+\(3k-6\). It is \((3k-5)\)-colorable. As
+\(b_0>(k-1)(3k-5)\), it has an independent set of \(k\) indices.
+
+Use \(u\) as root, the chosen \(x_j\) as parents, the \(y_j\)
+as hubs and \(m\) seed neighbors of \(y_j\) in \(S_j\) as
+leaves. The parents are distinct, since repeating one creates
+a conflict, and independent as neighbors of \(u\). The root
+misses the hubs by separation and misses the leaves in the
+foreign seeds. The conflict graph rules out edges between
+hubs and edges from parents to wrong hubs. Each parent misses
+all the leaves by separation, as it belongs to label \(i\).
+Each hub misses the other seeds by separation, and the leaf
+sets are independent and pairwise anticomplete. This gives an
+induced \(T(k,m)\).
+
+Edges between distinct extensions can only run between their
+rich ports. For each foreign index joined to \(i\), assign
+one edge between rich ports to a seed neighbor \(u\in S_i\)
+of its end in \(Q(S_i)\). The preceding contradiction bounds
+the number assigned to each \(u\) by \(b_0-1\). There are
+\(2s\) choices of \(u\), proving the maximum-degree bound.
+Greedy coloring gives the claimed subfamilies.
+\end{proof}
+
+\section{Coloring unions of rich closed neighborhoods}
+
+\begin{proposition}\label{prop:richunion}
+There is a constant \(R=R(k,m)\) such that for every separated
+family of seeds \(\{S_i\}\),
+\[
+\chi\left(G\left[\bigcup_i N_G[Q(S_i)]\right]\right)\le R .
+\]
+\end{proposition}
+
+We prove the proposition in steps. Fix one pairwise anticomplete
+subfamily of the extensions from Lemma~\ref{lem:labelgraph} and
+write its sets as \(Q_i=Q(S_i)\). Let \(X\) be the set of vertices
+outside \(\bigcup_i Q_i\) that touch at least one \(Q_i\).
+
+\begin{definition}
+The \emph{contact signature} of \(x\in X\) is the set
+\(I(x)=\{i:x\text{ touches }Q_i\}\).
+\end{definition}
+
+\begin{lemma}\label{lem:neighborindices}
+For each \(x\in X\), we have \(1\le |I(x)|\le t\) and
+\[
+\left|\bigcup_{y\in N_G(x)\cap X} I(y)\right|\le 2t^2 .
+\]
+In particular \(x\) sees at most \(d^*=2^{2t^2}\) distinct
+neighbor signatures in \(X\).
+\end{lemma}
+
+\begin{proof}
+The lower bound on \(|I(x)|\) follows from the definition of
+\(X\). If \(x\) touched \(k\) extensions, apply
+Lemma~\ref{lem:ready} inside each one to obtain a branch.
+The extensions are disjoint and pairwise anticomplete, so the
+branches induce \(T(k,m)\) together with \(x\).
+
+Suppose there are at least \(t(2t-1)+1\) distinct indices
+in the union outside \(I(x)\). Choose that many indices \(j\)
+and a neighbor \(y_j\in X\) of \(x\) with \(j\in I(y_j)\)
+for each. Declare \(j,\ell\) in conflict if \(y_j\) touches
+\(Q_\ell\) or \(y_\ell\) touches \(Q_j\).
+Each \(j\) contributes at most \(t-1\) directed conflicts,
+so the conflict graph is \((2t-1)\)-colorable. It has an
+independent set of \(t+1=k\) indices.
+
+Use \(x\) as root and the selected \(y_j\) as parents. They
+are distinct because repeating a parent creates a conflict,
+and independent in \(N_G(x)\). For each \(j\), take a neighbor
+of \(y_j\) in \(Q_j\) as hub and \(m\) neighbors of that hub
+in \(Q_j\) as leaves, using Lemma~\ref{lem:ready}. The root
+misses \(Q_j\) since \(j\notin I(x)\). The parent misses
+its own leaves by triangle-freeness and misses the wrong
+extensions by the absence of conflicts. Each leaf set is
+independent, and all edges between different extensions are
+absent. This gives the forbidden tree. There are therefore
+at most \(t(2t-1)\) indices outside \(I(x)\), and adding
+at most \(t\) gives \(2t^2\). Every neighbor signature is
+a subset of this union, proving the stated signature bound.
+\end{proof}
+
+Fix a signature size \(a\in\{1,\ldots,t\}\). Order the extension
+indices and write each signature of size \(a\) as an increasing
+list. For each coordinate, the vertices having a given entry
+\(i\) there belong to \(N_G[Q_i]\), which is \(C\)-colorable.
+Assign those \(C\) colors separately within each fixed entry
+and take the tuple of the \(a\) resulting colors. This gives
+at most \(C^a\) classes, and within each class the endpoints
+of every edge differ in all corresponding coordinates.
+In particular, signatures are proper labels within a class.
+
+\subsection{Two coloring bounds for the induction}
+
+Fix one class. For \(0\le d\le d^*\), we will bound the
+chromatic number of every induced subgraph \(H\) of this class
+in which each vertex sees at most \(d\) neighbor signatures.
+Write \(A_d=A_d(a)\) for this bound. We may take \(A_0=1\),
+since an edge would give a neighbor signature at both endpoints.
+Fix \(d\ge 1\) and assume the assertion for \(d-1\).
+
+\begin{lemma}\label{lem:representatives}
+If \(Z\subseteq V(H)\) contains at most \(b\) vertices per
+signature, then \(\chi(H[N_H[Z]])\le D_d(b)\), where
+\[
+D_d(b)=bd+1+(2bd+1)A_{d-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Each vertex of \(H[Z]\) has at most \(bd\) neighbors there.
+For each \(x\in N_H[Z]\setminus Z\), choose a neighbor
+\(z(x)\in Z\). Mark an edge \(xy\) of the outside part if
+\(I(y)=I(z(x))\) or \(I(x)=I(z(y))\). Project the marked
+edges to a simple graph on signatures, which has no loops
+since adjacent vertices have different signatures.
+Orient each projected edge from \(I(z(x))\) to \(I(x)\)
+if it has a witnessing marked edge \(xy\) with
+\(I(y)=I(z(x))\), choosing any one valid direction if
+there is more than one.
+
+Each signature has at most \(bd\) outgoing signatures:
+there are at most \(b\) witnesses in \(Z\) of that
+signature, each seeing at most \(d\) signatures in \(H\).
+The projected graph is \((2bd+1)\)-colorable by the edge
+charge bound. Pull the coloring back to the outside
+vertices by signature. In any pulled-back color class,
+each vertex \(x\) has lost all neighbors of signature
+\(I(z(x))\). This signature was present at \(x\) in \(H\),
+so the induction hypothesis bounds every such class by
+\(A_{d-1}\) colors. Add the \(bd+1\) colors for \(Z\).
+\end{proof}
+
+\begin{lemma}\label{lem:deficient}
+The vertices of \(H\) that have fewer than \(m\) neighbors
+of some signature present among their neighbors induce a
+graph of chromatic number at most \((2m-1)A_{d-1}\).
+\end{lemma}
+
+\begin{proof}
+Choose one such signature at every vertex in the indicated
+set. Form a graph on this set from the edges of \(H\) on
+which at least one end chose the signature of the other.
+Each vertex can be charged with at most \(m-1\) such edges,
+giving a \((2m-1)\)-coloring. In any color class each vertex
+has lost the signature it chose, so the induction hypothesis
+bounds its chromatic number by \(A_{d-1}\).
+\end{proof}
+
+\subsection{Monotone paths and branch witnesses}
+
+Call a path \(x_0x_1x_2x_3\) in \(H\) \emph{eligible} if the
+first coordinate increases along the path, every other coordinate
+is either strictly increasing or strictly decreasing, and each
+path vertex has at least \(m\) neighbors in \(H\) of the signature
+of each of its path neighbors. A path for this purpose need only
+have the three consecutive edges.
+
+\begin{lemma}\label{lem:path}
+If \(\chi(H)>E_d\), where
+\[
+E_d=(2m-1)A_{d-1}+3^{2^{a-1}},
+\]
+then \(H\) has an eligible path.
+\end{lemma}
+
+\begin{proof}
+Remove the vertices counted by Lemma~\ref{lem:deficient}.
+Orient each remaining edge from its smaller first coordinate
+to its larger first coordinate. Partition these oriented
+edges by the signs of the changes in the other coordinates.
+This gives at most \(2^{a-1}\) graphs on the remaining vertex
+set. If they were all \(3\)-colorable, their product coloring
+would use at most \(3^{2^{a-1}}\) colors. Some graph therefore
+requires more than three colors.
+
+Its orientation is acyclic. If its directed paths had at most
+three vertices, we could color each vertex by the maximum
+number of vertices in a directed path ending there. The
+number strictly increases across every directed edge, since
+a longest path ending at the tail can be extended to the
+head. This would give a proper \(3\)-coloring. Therefore
+there is a directed path on four vertices. Its coordinate
+changes have the prescribed signs, and the signature degrees
+required for eligibility hold in \(H\) by the choice of
+remaining vertices. When \(a=1\) the single orientation
+graph has threshold \(3^{2^0}=3\), so the argument includes
+this case.
+\end{proof}
+
+\begin{lemma}\label{lem:private}
+Let \(x_0x_1x_2x_3\) be an eligible path. For \(x=x_0,x_1\),
+follow the path forward two edges from \(x\) to obtain
+\(xyz\), and let \(i\) be the entry of \(I(x)\) in its first
+increasing coordinate. For \(x=x_2,x_3\), follow the path
+backward two edges, and take the entry in the last increasing
+coordinate. In either case \(i\notin I(y)\cup I(z)\).
+There are sets \(F_x\subseteq N_H(x)\) and
+\(F_y\subseteq N_H(y)\), each of size \(m\), with all
+vertices of \(F_x\) of signature \(I(y)\) and all vertices
+of \(F_y\) of signature \(I(z)\). The sets \(F_x,F_y\)
+and the vertex \(y\) miss \(Q_i\), and \(F_y\) excludes \(x\)
+and misses \(x\).
+\end{lemma}
+
+\begin{proof}
+Write two lists in their path order as
+\(\alpha_1<\cdots<\alpha_a\) and
+\(\gamma_1<\cdots<\gamma_a\). Suppose
+\(\alpha_j=\gamma_\ell\). Then \(\ell\ne j\), by strict
+monotonicity. If \(\ell<j\), then
+\[
+\alpha_\ell<\alpha_j=\gamma_\ell<\gamma_j,
+\]
+so both coordinates increase. If \(\ell>j\), then
+\[
+\gamma_j<\gamma_\ell=\alpha_j<\alpha_\ell,
+\]
+so both decrease. Thus an entry from an increasing coordinate
+can only reappear in an increasing coordinate. The entry in
+the first increasing coordinate of any list is less than all
+entries in increasing coordinates of any later list. In the
+reverse direction, the entry in the last increasing coordinate
+is greater than all entries in increasing coordinates of any
+earlier list. The first coordinate increases, so these choices
+are defined. This proves the assertions about \(i\).
+
+Eligibility gives \(F_x,F_y\). They are independent since
+each lies in an open neighborhood in \(G\). The assertion
+about \(Q_i\) follows from the signatures. The four path
+signatures are distinct because their first coordinates
+strictly increase, so \(x\notin F_y\). Since \(x\) and all
+of \(F_y\) are neighbors of \(y\), the leaves in \(F_y\)
+miss \(x\).
+\end{proof}
+
+For each eligible path fix these choices for each of its four
+vertices. Call its witness set the union of its vertices and
+the chosen leaf sets. It has at most \(\beta=4(1+2m)\)
+vertices, all of signatures appearing on the path.
+
+The choices for \(x\) with index \(i\) give two ways of
+making a branch. If \(u\in S_i\) is adjacent to \(x\),
+the path \(uxy\) with leaves \(F_y\) gives a branch at
+\(u\). In fact the same construction works for any \(u\in
+Q_i\) adjacent to \(x\): \(u\) misses \(y\) and \(F_y\), and
+\(x\) misses \(F_y\). If \(x\) misses \(S_i\), choose a neighbor
+\(p\) of \(x\) in \(Q_i\), which must be a rich port. For every
+\(u\in S_i\) adjacent to \(p\), the path \(upx\) with leaves
+\(F_x\) gives a branch at \(u\). The root misses \(x\) and
+both \(u\) and \(p\) miss \(F_x\). In either construction
+the root is in \(Q_i\), the outside vertices are distinct
+from those in \(Q_i\), and the leaf set is independent.
+
+\subsection{Repeated selections and the inductive bound}
+
+Put
+\begin{align*}
+h&=4st^2+1=2st+2st(2k-3)+1,\\
+r_a&=4a(h-1)+1 .
+\end{align*}
+Suppose that \(\chi(H)>r_a D_d(\beta)+E_d\). In each of
+\(r_a\) rounds choose, in the current induced remainder,
+an inclusion-maximal family of eligible paths with pairwise
+disjoint sets of signatures. Take \(Z\) to be the union
+of their witness sets chosen in this remainder. There are
+at most \(\beta\) vertices per signature, since each
+signature is used by at most one path in the round.
+Delete the closed neighborhood of \(Z\) in the current
+remainder at cost at most \(D_d(\beta)\) colors by
+Lemma~\ref{lem:representatives}. Here the hypotheses on
+the signature degrees are inherited by each remainder.
+The witness vertices of later rounds are disjoint from and
+anticomplete to all those of earlier rounds.
+
+There is still an eligible path after the \(r_a\) rounds
+by Lemma~\ref{lem:path}. Its set of four signatures meets
+the signature set selected in each round. Otherwise that
+path could have been added in that round, since its
+vertices were then present and eligibility persists in a
+larger induced subgraph. Each of the four signatures has
+at most \(a\) possible private indices, and each signature
+occurs on just one selected path, at one vertex, in a
+round where it appears. As \(r_a>4a(h-1)\), some pair of
+a signature and private index \(i\) occurs in at least
+\(h\) rounds. Take a vertex \(x\) and its witnesses from
+one selected path in each of \(h\) such rounds. For every
+one of them, \(i\in I(x)\), and \(y,F_x,F_y\) miss \(Q_i\).
+
+If at least \(2st+1\) of these \(x\) touch \(S_i\), choose
+one such contact for each. There are \(2s\) possible
+contacts and \(2st+1\) choices, so at least \(t+1=k\)
+of them share a contact \(u\). Use the corresponding
+branches \(uxy\) with leaves \(F_y\). Their non-root
+vertices belong to different rounds and hence are disjoint
+and anticomplete. Each branch is induced by the preceding
+construction, giving \(T(k,m)\).
+
+Otherwise at least \(2st(2k-3)+1\) of the chosen \(x\) miss
+\(S_i\). For each of these choose a rich port \(p\in Q_i\)
+adjacent to \(x\) and designate one neighbor of \(p\) in \(S_i\).
+At least \(t(2k-3)+1\) pairs \((x,p)\) have a common
+designated neighbor \(u\). Keep this many pairs. If a port
+among them sees \(k\) of their \(x\) vertices, it is a common
+root for the \(k\) branches through those \(x\), using their
+vertices \(y\) and leaves \(F_y\). The branches work for
+this root in \(Q_i\) and are disjoint and anticomplete
+away from it. Hence each port sees at most \(k-1\) of
+the chosen \(x\) vertices, including its own.
+
+Join two pairs in a conflict graph when either port sees the
+other pair's \(x\). Each pair contributes at most \(k-2\)
+conflicts charged through its port, so the graph is
+\((2k-3)\)-colorable and has an independent set of \(k\)
+pairs. Their ports are distinct since repeated ports
+create conflicts. They are independent as neighbors of \(u\).
+Use the paths \(upx\) from these pairs with leaves \(F_x\).
+There is no edge from a port to a wrong \(x\) by the
+absence of conflicts, and none from a port to any leaf
+since all the chosen leaves miss \(Q_i\). The root misses
+all the hubs \(x\) since they miss \(S_i\), as well as all
+the leaves. The hubs and leaves of different branches are
+disjoint and anticomplete by the round selection. This again
+gives \(T(k,m)\).
+
+In both cases we obtain a contradiction. We may therefore
+take \(A_0(a)=1\) and, for \(1\le d\le d^*\), take
+\begin{equation}\label{eq:recurrence}
+\begin{aligned}
+A_d(a)={}&r_a\bigl[\beta d+1+(2\beta d+1)A_{d-1}(a)\bigr]\\
+         &+(2m-1)A_{d-1}(a)+3^{2^{a-1}} .
+\end{aligned}
+\end{equation}
+This proves the induction. For one pairwise anticomplete
+subfamily, its extensions themselves use at most \(C\)
+colors. The outside sets of signature size \(a\) split into
+at most \(C^a\) classes, each of chromatic number at most
+\(A_{d^*}(a)\). Summing and then using the \(L\) subfamilies
+from Lemma~\ref{lem:labelgraph} proves
+Proposition~\ref{prop:richunion} with
+\[
+R=L\left(C+\sum_{a=1}^{k-1} C^a A_{d^*}(a)\right).
+\]
+
+\section{Iterated packings and proof of the theorem}
+
+Put \(D=D(T(k,m),s)\) from Lemma~\ref{lem:sparse} and
+\(r=t(2k-3)+1\). In a triangle-free graph, any \(K_{s,s}\)
+subgraph is induced on its vertices. An edge within one side
+would give a triangle with a vertex of the opposite side.
+
+Start with \(V_0=V(G)\). For \(j=0,\ldots,r-1\), take an
+inclusion-maximal separated family of seeds contained in
+\(V_j\), using distances in \(G\). Delete the vertices of
+\(V_j\) in the union of their rich closed neighborhoods,
+at cost at most \(R\) colors by Proposition~\ref{prop:richunion}.
+Also delete the vertices of \(V_j\) at distance greater
+than two from every seed of the round. This second set
+contains no \(K_{s,s}\) subgraph, since its vertices would
+induce a seed that could be added to the family. This applies
+also when the maximal family is empty. The cost of the
+second deletion is at most \(D\) colors. Let \(V_{j+1}\)
+be what remains.
+
+Every vertex surviving a round misses all its seeds and is
+at distance exactly two from at least one of them. If such a
+vertex has a neighbor \(p\) touching a seed \(S\) of the round,
+then \(p\) has at most \(m-1\) neighbors in \(S\). Otherwise
+\(p\) would be in \(Q(S)\) and the vertex would be deleted.
+All neighborhoods here are in \(G\), including when \(p\)
+is outside the set \(V_j\).
+
+If \(\chi(G)>r(R+D)\), the set \(V_r\) is nonempty. Fix
+\(x\in V_r\). Choose a seed \(S_i\) at distance two from \(x\)
+from each round, and a vertex \(p_i\) adjacent to \(x\) and
+touching \(S_i\), for \(1\le i\le r\). Each later seed lies
+in the remainder after the earlier rounds, so the chosen
+seeds are disjoint and pairwise anticomplete. The vertex
+\(x\) misses them all and each \(p_i\) lies outside them
+all, since \(p_i\) is adjacent to \(x\). Every \(p_i\)
+has at most \(m-1\) neighbors in each chosen seed, by
+survival of \(x\) in the corresponding round.
+
+No \(p_i\) touches \(k\) of the chosen seeds. Otherwise root
+a tree at \(p_i\) and in each of those seeds choose one
+neighbor of \(p_i\) as parent. Choose a hub on the opposite
+side, which \(p_i\) misses by triangle-freeness, and \(m\)
+leaves on the parent's side missed by \(p_i\). There are
+at least \(s-(m-1)\ge m\) such leaves. The parent and leaves
+are independent on that side, the biclique supplies all
+other branch edges, and distinct seeds are anticomplete.
+This would induce \(T(k,m)\).
+
+Make a conflict graph on the \(r\) seed indices, joining
+\(i\) and \(j\) if \(p_i\) touches \(S_j\) or \(p_j\)
+touches \(S_i\). Since \(p_i\) touches \(S_i\) and at most
+\(k-1\) seeds in total, each \(i\) contributes at most
+\(k-2\) conflicts charged through \(p_i\). The graph is
+\((2k-3)\)-colorable and has \(k\) independent indices
+because \(r>(k-1)(2k-3)\).
+
+At \(x\), use the parents \(p_i\) for those indices.
+They are distinct, since equality would create a conflict,
+and independent in \(N_G(x)\). For each \(i\), take a
+neighbor of \(p_i\) in \(S_i\) as hub and any \(m\) vertices
+in the opposite side as leaves, possible since \(s\ge m\).
+The root misses the entire seed, the parent misses the
+leaves by triangle-freeness, and each leaf set is independent.
+The parents miss the wrong seeds by the absence of conflicts,
+and the seeds are pairwise anticomplete. Thus these vertices
+induce \(T(k,m)\), a contradiction. This proves
+Theorem~\ref{thm:main} with
+\[
+K(k,m)=\bigl[(k-1)(2k-3)+1\bigr](R+D).
+\]
+For \(k=3\), the conflict-graph palette sizes \(3k-5\) and
+\(2k-3\) are \(4\) and \(3\), respectively, and the final
+packing uses seven rounds. All preceding arguments apply
+with these values and with \(m=2\).
+
+For infinite graphs, the same integer \(K=K(k,m)\) suffices.
+Every finite induced subgraph of a triangle-free \(T(k,m)\)-free
+graph is \(K\)-colorable by the finite proof. For completeness,
+order partial colorings by extension, requiring that each
+finite restriction extend to a \(K\)-coloring of every finite
+induced subgraph containing its domain. Chain unions preserve
+this property, so Zorn's lemma gives a maximal such partial
+coloring. If a vertex \(v\) were uncolored, and no color
+could be assigned to \(v\), take a finite obstruction to
+each of the \(K\) choices. Their union is finite. The existing
+partial coloring extends to a coloring of this union on the
+combined finite domain of the obstructions with \(v\) omitted,
+by its defining property. The color this extension assigns
+to \(v\) contradicts that color's obstruction. Thus the maximal
+partial coloring is total and proper.
+
+\subsection*{Acknowledgments}
+
+OpenAI's ChatGPT, accessed through Codex, assisted with proof
+development and checking as well as preparation of the \LaTeX{}
+manuscript. The author takes responsibility for the proofs and the
+final text.
+
+\begin{thebibliography}{9}
+
+\bibitem{gyarfas1975}
+A.~Gy\'arf\'as,
+\emph{On Ramsey covering-numbers},
+in Infinite and Finite Sets, Vol.~II,
+Colloq. Math. Soc. J\'anos Bolyai, vol.~10,
+North-Holland, 1975, pp.~801--816.
+
+\bibitem{sumner1981}
+D.~P.~Sumner,
+\emph{Subtrees of a graph and chromatic number},
+in The Theory and Applications of Graphs (G.~Chartrand, ed.),
+Wiley, New York, 1981, pp.~557--576.
+
+\bibitem{kierstead-penrice1994}
+H.~A.~Kierstead and S.~G.~Penrice,
+\emph{Radius two trees specify \(\chi\)-bounded classes},
+J. Graph Theory \textbf{18} (1994), 119--129.
+
+\bibitem{chudnovsky-scott-seymour2020}
+M.~Chudnovsky, A.~Scott, and P.~Seymour,
+\emph{Induced subgraphs of graphs with large chromatic number.
+XII. Distant stars}, 2020.
+
+\end{thebibliography}
+
+\end{document}
