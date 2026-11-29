@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Chromatic Bounds for Triangle-Free Graphs Excluding an Eleven-Vertex Tree},pdfauthor={Alex Chen}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bin}{B_{3}}
+\newcommand{\Tree}{U_{11}}
+\newcommand{\Skel}{T_{7}}
+\title{Chromatic Bounds for Triangle-Free Graphs\\Excluding an Eleven-Vertex Tree}
+\author{Alex Chen}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(U_{11}\) be the tree obtained from the complete binary tree of height three by retaining one leaf at each vertex of depth two. For every fixed \(s\geq3\) and \(b\geq1\), we bound the ordinary chromatic number of the vertices at distance two from between one and \(b\) members of a distance-three-separated packing of \(K_{s,s}\)'s in a triangle-free \(U_{11}\)-free graph. The bound is independent of port degrees, the number of bicliques, and the order of the graph. The singleton case, applied to random subpackings, yields \(\chi(G)=O((1+\log |V(G)|)^2)\) without a bound on reach. We also bound the closed neighborhoods of separated bicliques under exclusion of the complete binary tree of height three and relate local radius-two coloring for that tree to the global chromatic problem for \(U_{11}\).
+\end{abstract}
+
+\section{Introduction}
+
+The Gy\'arf\'as--Sumner conjecture states that, for a fixed tree \(T\) and clique bound \(k\), the chromatic numbers of graphs with clique number at most \(k\) and with no induced \(T\) are bounded \cite{gyarfas,sumner,survey}. Let \(\Bin\) be the complete binary tree of height three. Let \(\Skel\) be the tree on its seven nonleaf vertices, and let \(\Tree\) be obtained by deleting one leaf at each of the four depth-two vertices. We call those four vertices \emph{hubs}, and the two children of the root \emph{parents}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.58cm,y=.72cm]
+  \draw[thick,blue!65!black] (0,3)--(-3.4,2) (0,3)--(3.4,2)
+  (-3.4,2)--(-5.2,1) (-3.4,2)--(-1.6,1) (3.4,2)--(1.6,1) (3.4,2)--(5.2,1);
+  \foreach \x in {-5.2,-1.6,1.6,5.2}{
+    \draw[thick,blue!65!black] (\x,1)--({\x-.56},0);
+    \draw[dashed,gray] (\x,1)--({\x+.56},0);
+    \fill[blue!65!black] (\x,1) circle (2.4pt);
+    \fill[blue!65!black] ({\x-.56},0) circle (2.4pt);
+    \draw[gray] ({\x+.56},0) circle (2.4pt);
+  }
+  \foreach \x/\y in {0/3,-3.4/2,3.4/2}{\fill[blue!65!black] (\x,\y) circle (2.4pt);}
+\end{tikzpicture}
+\caption{The solid tree is \(\Tree\). The four dashed leaf edges complete \(\Bin\).}
+\end{figure}
+
+We work with finite simple graphs. Distance between sets is the minimum distance between their vertices, with value infinity if there is no connecting path. A packing of bicliques is \emph{separated} if its members have mutual distance at least three. A port is a vertex outside the bicliques with a neighbor in one of them. It touches exactly one biclique. The vertices outside all closed biclique neighborhoods that have distance two to at least one member form the distance-two layer. The \emph{reach list} of a vertex of this layer consists of the members at distance exactly two.
+
+\begin{theorem}[Bounded reach]\label{thm:main}
+For all integers \(s\geq3\) and \(b\geq1\) there exists \(C_{s,b}\) such that, in every triangle-free \(\Tree\)-free graph and for any separated packing of induced \(K_{s,s}\)'s, the distance-two vertices whose reach lists have size at most \(b\) induce a graph of chromatic number at most \(C_{s,b}\).
+\end{theorem}
+
+\begin{theorem}[Order-dependent global bound]\label{thm:log}
+There is an absolute constant \(C\) such that every \(n\)-vertex triangle-free \(\Tree\)-free graph satisfies
+\[
+\chi(G)\leq C(1+\ln n)^2\qquad(n\geq1).
+\]
+\end{theorem}
+
+Trees of radius two are known to satisfy the conjecture, first for triangle-free graphs by Gy\'arf\'as, Szemer\'edi and Tuza \cite[Theorem~5]{gst} and then for bounded clique number by Kierstead and Penrice \cite{kp}. The radius-three family of Kierstead and Zhu \cite{kz}, and the extension to partial subdivisions of root edges by Scott and Seymour \cite{newbrooms}, start with a rooted radius-two tree and subdivide root edges. The unique center of \(\Tree\) has two children of degree three, each with descendants at depth three. A depth-one branching vertex in the root-edge subdivision construction has only leaf children, so that construction does not contain \(\Tree\). The two families in \emph{Distant stars} have, at one of their two branching vertices, only pendant edges off the joining path, or only one pendant path of length greater than one \cite[Theorems~1.4--1.5]{distant}. Both branching vertices of \(\Tree\) have two off-path arms of length two. Scott's induced-subdivision theorem \cite{scott}, and the path-induced theorem of Nguyen, Scott and Seymour \cite{pathinduced}, permit configurations different from the induced tree required here.
+
+Martin's Theorem~2.1 \cite{martin} bounds the chromatic number of triangle-free \(\Tree\)-free hosts of radius at most two. We give a separate local proof and use that local bound to control vertices with a specified reachable biclique. Theorem~\ref{thm:main} then treats unions of arbitrarily many such fibers by using their list structure. Under the same triangle-free and \(\Tree\)-free hypotheses, the general estimate of Bierbaumer and Bu\v{c}i\'c \cite[Theorem~1, version~1]{bb} has exponent \(28\), obtained by setting the clique bound to two. Theorem~\ref{thm:log} improves that estimate for this tree. Earlier general work gives subpolynomial bounds \cite{nearlinear}.
+
+\section{Coloring tools}\label{sec:tools}
+
+All references to neighborhoods in induced subgraphs are relative to those subgraphs. We write \(N(v)\), \(N[v]\), and \(B_2(v)\) for the open neighborhood, the closed neighborhood, and the ball of radius two, respectively. A stable set is an independent set.
+
+We use two classical inputs. The Galvin--Rival--Sands theorem \cite{grs} gives an integer \(m_j(d)\) such that the induced graph on the vertices of any path on \(m_j(d)\) vertices contains an induced \(P_j\) or a \(K_{d,d}\) subgraph. In a triangle-free graph the latter is induced. For any fixed tree \(T\) and \(s\), excluding both an induced \(T\) and a \(K_{s,s}\) subgraph gives a uniform chromatic bound \cite{sss}. We use this only for the part at distance at least three from a maximal original packing. We also write \(F\) for any bound on the chromatic number of a triangle-free \(\Skel\)-free graph, given by the radius-two theorem \cite{gst,kp}. Take all coloring bounds to be positive integers.
+
+A labeling is \emph{proper} if adjacent vertices have distinct labels. A subgraph is \emph{rainbow} if its vertices have distinct labels. Orienting the edges of a properly labeled graph in increasing label order gives an acyclic digraph. The number of vertices in a longest directed path ending at each vertex is a proper coloring. In particular, a properly labeled graph of chromatic number at least \(m_j(d)\) contains a rainbow induced \(P_j\) or a rainbow biclique, by applying the path theorem to an increasing path.
+
+For positive integers \(h\) put \(R_j(h)=\sum_{a=0}^{j-2}h^a\). Suppose \(H\) is properly labeled and has no rainbow induced \(P_j\). If each vertex sees at most \(h\) neighbor labels, then \(\chi(H)\leq R_j(h)\). Indeed otherwise there is an increasing path on more than \(R_j(h)\) vertices. In the full forward graph on these vertices, each vertex has out-degree at most \(h\). At most \(R_j(h)\) vertices are reachable from its first vertex within \(j-2\) edges. All are reachable by the path, so a shortest forward route to some vertex has length at least \(j-1\). Any chord would shorten it, giving the forbidden induced path.
+
+\begin{lemma}[Covers with few external labels]\label{lem:cover}
+Suppose a properly labeled graph \(H\) with no rainbow induced \(P_j\) is covered by \(b\)-colorable sets \(U\). Suppose each vertex of \(U\) sees at most \(h\) labels outside \(U\). Then \(\chi(H)\leq bR_j(h)^2\).
+\end{lemma}
+
+\begin{proof}
+Order the covering sets and assign each vertex to the first set containing it. Use \(b\) colors inside the resulting parts. Direct crossing edges from earlier to later parts and separate increasing and decreasing label directions. On any directed path of either kind the part indices and the labels are distinct and monotone. Each chord would be another forward edge of the same kind, going outside the earlier vertex's covering set. Thus the preceding out-degree and shortest-route argument bounds each of the two directed-path colorings by \(R_j(h)\). Multiply the three palettes.
+\end{proof}
+
+\begin{lemma}[Rainbow four-vertex paths]\label{lem:rainbow4}
+A properly labeled triangle-free graph with no rainbow induced \(P_4\) is 10-colorable.
+\end{lemma}
+
+\begin{proof}
+For a vertex \(v\) with at least three neighbor labels, let \(B=N(v)\) and let \(D\) consist of the vertices seeing \(B\) with label different from that of \(v\). Triangle-freeness makes \(B\) stable and disjoint from \(D\). If \(a\in D\) sees \(b\in B\), then \(a\) sees every \(b'\in B\) whose label differs from both labels of \(a,b\). Otherwise \(a,b,v,b'\) is a rainbow induced path, using triangle-freeness at \(b\) and stability of \(B\). Taking such a \(b'\) as the new neighbor of \(a\) also forces adjacency to the vertices of \(B\) with the label of \(b\). Thus \(a\) sees exactly the members of \(B\) of labels other than its own. Two vertices of \(D\) share a neighbor in \(B\), so \(D\) is stable. A neighbor \(z\) of \(a\) outside \(B\) and outside the label class of \(v\) would give the rainbow induced path \(z,a,b'',v\), choosing \(b''\in B\) with label different from those of \(a,z\). The chords \(z b''\) and \(a v\) are excluded by triangle-freeness, and \(zv\) is absent by the definition of \(B\). It follows that after deleting the label class of \(v\), any component meeting \(B\) is contained in the bipartite graph on \(B\cup D\).
+
+The vertices with at most two neighbor labels use at most \(R_4(2)=7\) colors. In each component of the other vertices delete one represented label class. Each surviving component has an edge to a removed vertex, which had at least three neighbor labels in the original graph. The bipartite conclusion applied at that removed vertex colors the surviving component with two colors. Adding back the deleted stable class gives three colors for this part.
+\end{proof}
+
+\begin{lemma}[A distance-two coloring criterion]\label{lem:outer}
+Let \(H\) be a properly labeled triangle-free graph without a rainbow induced \(P_7\). Let \(Z\subseteq V(H)\) be covered by neighborhoods of a set \(W\) disjoint from \(Z\). For each \(p\in W\), and every induced path \(p,x,y,z\) with \(x,y,z\in Z\) and with \(y,z\) of labels different from \(\lambda(p)\), suppose there are fewer than \(r\) neighbors of \(z\) in \(Z\) missing \(p,x\) and having labels outside \(\{\lambda(p),\lambda(y)\}\). Then \(Z\) is \(L_r\)-colorable, where
+\[
+L_r=\bigl[1+(1+R_7(r))R_7(r)^2+R_7(r)\bigr]R_7(r+1)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For each \(p\in W\) let \(X=N(p)\cap Z\). Let \(V\) be the vertices outside \(X\) in \(Z\) with a neighbor in \(X\) and label different from \(\lambda(p)\). Let \(D\) be the vertices of \(Z\setminus(X\cup V)\) seeing \(V\) and having label different from \(\lambda(p)\). The sets \(X\cup V\cup D\) cover \(Z\).
+
+For \(x\in X\), let \(A=N(x)\cap V\) and let \(E\subseteq V\setminus A\) be the vertices seeing \(A\). At \(z\in E\), choose \(y\in A\) adjacent to \(z\). The path \(p,x,y,z\) is induced by the definitions and triangle-freeness. All neighbors of \(z\) in \(V\setminus A\) miss \(p,x\), and at most \(r-1\) of them have label different from \(\lambda(y)\). Thus these neighbors occupy at most \(r\) labels. In particular \(E\) is \(R_7(r)\)-colorable. The sets \(A\cup E\) cover \(V\), each is \((1+R_7(r))\)-colorable, and their members have at most \(r\) external neighbor labels in \(V\). For members of \(A\) there are no such external neighbors. Lemma~\ref{lem:cover} colors \(V\) with \((1+R_7(r))R_7(r)^2\) colors.
+
+For \(z\in D\), choose \(y\in V\) seeing \(z\), and \(x\in X\) seeing \(y\). Again the path is induced, since any neighbor of \(x\) in \(Z\setminus X\) of label different from \(\lambda(p)\) belongs to \(V\). All vertices in \(Z\setminus(X\cup V)\) of label different from \(\lambda(p)\) miss \(p,x\). The premise therefore bounds their labels among neighbors of \(z\) by \(r\). In particular \(D\) is \(R_7(r)\)-colorable. The external neighbors of \(z\) outside \(X\cup V\cup D\) occupy at most \(r+1\) labels, including \(\lambda(p)\). The external neighbors of \(X\cup V\) occupy at most the label \(\lambda(p)\). The covered set \(X\cup V\cup D\) uses at most \(1+(1+R_7(r))R_7(r)^2+R_7(r)\) colors because \(X\) is stable. Apply Lemma~\ref{lem:cover} once more.
+\end{proof}
+
+\section{Closed neighborhoods of separated bicliques}\label{sec:cores}
+
+\begin{theorem}\label{thm:core}
+For each \(s\geq3\) there is \(A_s\) such that the union of the closed neighborhoods of any separated packing of \(K_{s,s}\)'s in a triangle-free \(\Bin\)-free graph is \(A_s\)-colorable.
+\end{theorem}
+
+Label each port by its sole original core. Number the vertices of each core from \(1\) to \(2s\), and split the ports according to the number of one chosen neighbor in their core. Within a part all ports of the same label share that neighbor, so the labeling is proper. A port is \emph{rich} if it has at least two neighbors in its core, and \emph{low} otherwise. The neighbors of any port in its core lie on one side.
+
+We use two elementary attachments. At any port \(p\), one core neighbor may serve as a hub below \(p\), with two leaves from the opposite side of the core. Those leaves miss \(p\) by triangle-freeness. A rich port serving as a hub itself can take two leaves directly from its core. A low port serving as a hub can take its unique core neighbor as one leaf when a second leaf is supplied in the port graph. Between distinct labels there are no cross-edges involving core vertices. These rules give the following path certificates:
+\begin{itemize}
+\item On a rainbow induced \(P_5\) of rich ports, the midpoint is the root, its two neighbors are parents, and the ends are hubs with two leaves each in their cores. The second hub at each parent is supplied by its own core.
+\item On a rainbow induced \(P_7\) of low ports, again use the midpoint and its neighbors as root and parents. The next port on either side is a hub with one leaf at the path end and one in its core. The other hub at each parent comes from its core.
+\end{itemize}
+The induced paths give the required port edges. Distinct labels separate the core attachments, and the only edges inside a used core are the required hub--leaf edges. Each certificate yields \(\Bin\).
+
+Here is a coloring rule used several times below. Suppose pieces in a properly labeled graph are assigned pairwise disjoint label sets, and each vertex \(x\) under consideration has a piece index and a contact label \(\mu(x)\) from that piece. Suppose every edge \(xy\) between different indices satisfies
+\begin{equation}\label{eq:mark}
+\mu(x)=\lambda(y)\quad\hbox{or}\quad\mu(y)=\lambda(x).
+\end{equation}
+If each index class is \(a\)-colorable and there is no rainbow induced \(P_j\), the vertices are \(a j^2\)-colorable. Color within indices with a reused palette. In each color orient edges from an endpoint whose contact label equals the other's own label, and split by increasing and decreasing labels. A directed path on \(j+1\) vertices has distinct labels, and the contact label of each of the first \(j\) is the label of its successor. A chord in this prefix would violate \eqref{eq:mark}, since all edges within the color cross indices. Thus each orientation has a longest-path coloring with at most \(j\) colors.
+
+\subsection*{Rich ports}
+
+Fix one label palette of rich ports \(H\), and choose a maximal family of pairwise anticomplete rainbow \(K_{d,d}\)'s with disjoint label sets, where \(d=4\). If \(x\in V(H)\) sees \(q\) in such a biclique \(Q\), a branch below \(q\) at root \(x\) has one hub from the core of \(q\) and the other a vertex \(v\) on the opposite side of \(Q\), with two leaves directly in its core. Choose \(\lambda(v)\ne\lambda(x)\). Also \(\lambda(q)\ne\lambda(x)\), and \(x\) misses \(v\) by the triangle at \(q\). Thus both core attachments miss \(x\). If \(x\) sees two pieces, the branches from them are anticomplete off \(x\) by separation of pieces and labels. Therefore \(x\) touches at most one.
+
+For an outside contact \(x\), choose \(q(x)\) in its piece and use \(\mu(x)=\lambda(q(x))\). For an edge \(xy\) crossing pieces, if \eqref{eq:mark} fails, use the branch at \(x\) through \(q(x)\), additionally avoiding \(\lambda(y)\) for \(v\). The branch through \(y\) has hub \(q(y)\) with two direct core leaves, and its other hub comes from the core of \(y\). All four core labels in the two branches differ. The ports of one piece are missed by the other outside contact and by the ports of the other piece. The only other port edge is \(xy\), and the root and the opposite branch miss each core attachment by the exclusions on labels. This yields \(\Bin\), proving \eqref{eq:mark}. Contacts to one piece use \(2d\) colors, one for each vertex neighborhood. The rule therefore bounds the union of the closed piece neighborhoods by \(2+50d\).
+
+If a far vertex \(x\) has a label represented by \(q\) in the packing, they share the chosen original-core neighbor \(u\). In the far reused-label part, if \(x\) had neighbors \(y,z\) of different labels, use root \(u\), parents \(x,q\), and hubs \(y,z\) below \(x\). Below \(q\) use two opposite-side vertices of its piece avoiding \(\lambda(y),\lambda(z)\). Each hub takes two leaves directly from its core. The four labels are distinct and different from \(\lambda(x)\). The parents share \(u\), the two groups of hubs are stable, and the far vertices miss the entire piece. Core vertices supply just the indicated edges by the labels. This gives \(\Bin\). Therefore each far reused-label vertex sees at most one label there. This graph is bipartite, by coloring a vertex according to whether it sees a larger label. The remaining far vertices with unused labels have no rainbow \(K_{d,d}\) by maximality. The path theorem and the \(P_5\) certificate bound them by \(m_5(d)-1\). Thus rich ports in each palette use at most \(m_5(4)+203\) colors.
+
+\subsection*{Low ports}
+
+In a palette of low ports \(H\), choose a maximal family of rainbow \(K_{d,d}\)'s with pairwise distance at least three in \(H\) and pairwise disjoint labels, where \(d=5\). The relative rich ports of this new family cost at most \(2d(m_5(4)+203)\) colors by the previous argument applied in \(H\). Every other outside contact \(x\) has just one neighbor \(q(x)\) in the whole family. At an edge \(xy\) between different piece indices assume both equalities in \eqref{eq:mark} fail. At root \(x\), the first branch has parent \(q(x)\), a core hub of that parent, and a hub \(v\) on the opposite side of its piece. Give \(v\) a leaf \(w\ne q(x)\) on the side of \(q(x)\), and its unique original-core neighbor as second leaf. Choose \(v,w\) to avoid the labels of \(x,y\). For the second branch use \(y\) as parent with one hub from its core, and the hub \(q(y)\) with its original-core neighbor and an opposite-side piece vertex as leaves. Choose that piece leaf to avoid the labels of \(x,y\).
+
+In the first branch the port path \(x,q(x),v,w\) is induced by the unique contact. In the second, the port path from \(x\) through \(y,q(y)\) and the opposite-side leaf is induced by unique contacts and separation. The piece vertices of either branch miss the opposite outside contact and the other piece. Properness, the failed equalities and the exclusions on the piece vertices give four distinct used original cores, none touched by the wrong port or the root. The only edges within those cores are from the two core hubs to their chosen leaves. Thus \(\Bin\) results, giving \eqref{eq:mark}. The rule with \(j=7\) colors the relative low contacts with \(98d\) colors. This bounds the entire closed piece neighborhood by a constant.
+
+For far vertices whose labels recur in the family, use Lemma~\ref{lem:rainbow4}. A rainbow induced path \(x,y,z,t\) there gives \(\Bin\) as follows. Let \(q\) in the family share the label of \(x\), and \(u\) be their unique common chosen core neighbor. Use root \(x\) and parents \(u,y\). Under \(u\), use \(q\) with two opposite-side piece leaves avoiding \(\lambda(x),\lambda(y),\lambda(z)\), and a core neighbor of \(u\) with two leaves on \(u\)'s side other than \(u\). Under \(y\), use its own core hub and \(z\), which takes \(t\) and its unique core neighbor as leaves. The far path misses the piece. The two low ports \(x,q\) touch only \(u\) in its core, and the other path labels differ from that of \(u\). The extra piece leaves avoid all used original cores, and all other nonedges follow from distinct labels, stability on one side, and the induced path. Thus the reused-label part costs at most ten colors.
+
+The far vertices of unused labels at distance at least three from all pieces cost at most \(m_7(d)-1\) by maximality and the \(P_7\) certificate. For the remainder \(Z\) at distance two use Lemma~\ref{lem:outer} with \(r=2\). To verify its premise, let \(p,x,y,z\) be the indicated path with two candidate leaves \(a,b\). Choose \(v\) as a neighbor of \(p\) in one of the pieces \(Q\) touched by \(p\), and \(w\) on the opposite side of \(Q\), avoiding \(\lambda(p)\). The root is \(x\), with parents \(p,y\). Under \(p\) use its own core hub and \(v\), whose leaves are \(w\) and its unique original-core neighbor. Under \(y\) use its own core hub and \(z\), with leaves \(a,b\). The labels of \(Z\) avoid every piece label. The three used original cores belong to \(p,v,y\) and are distinct. Only their intended ports touch the selected core vertices, by the label restrictions and the fact that all ports here are low. The vertices \(v,w\) miss \(Z\), and \(p\) misses \(w\) by triangle-freeness. The candidate leaves miss \(p,x\) by hypothesis and miss \(y\) and each other at \(z\) by triangle-freeness. These checks give precisely \(\Bin\). Lemma~\ref{lem:outer} bounds \(Z\) by \(L_2\).
+
+Adding up the rich and low palettes and two colors for the original cores proves Theorem~\ref{thm:core}. For example, one can take
+\[
+ A_s=2+2s\bigl(m_5(4)+203+2+10(m_5(4)+203)+490
+                   +10+m_7(5)-1+L_2\bigr).
+\]
+
+\section{Local coloring and common neighbors}\label{sec:local}
+
+\begin{lemma}[Neighborhood traces and sampling]\label{lem:samples}
+In a triangle-free \(\Bin\)-free graph the open-neighborhood set system has VC dimension at most six. For each \(h\geq1\) and \(0<\epsilon<1\) there is a number \(n_h\) with the following property. If a nonempty family \(\mathcal F\) of vertex sets of size at most \(h\) has no set of at most \(n_h\) vertices hitting every member by adjacency, there is a distribution on \(\mathcal F\) under which any fixed vertex sees a sampled member with probability at most \(\epsilon\).
+\end{lemma}
+
+\begin{proof}
+If seven vertices are shattered, they form a stable set, since all seven have a common neighbor. Designate one mark as the root, four as hubs, and the other two as \(u,b\). For each parent prescribe a witness that sees \(u\), the root and the corresponding two hubs, and no other mark. For each hub prescribe two witnesses that see only \(u\) and that hub among the first six marks, distinguished by adjacency to \(b\). These ten traces are distinct, and all witnesses are outside the stable set and see \(u\). Hence they are pairwise nonadjacent. With the root and four hubs they induce \(\Bin\), a contradiction.
+
+By the Sauer--Shelah bound \cite{sauer}, the traces on \(q\) points number at most \(P(q)=\sum_{j=0}^6\binom qj\); the bound for unions of at most \(h\) open neighborhoods is \(P(q)^h\), allowing repetition. Choose \(n_h\) with \(n_h\epsilon\geq8\) and \(2P(2n_h)^h2^{-\epsilon n_h/2}<1\). The standard double-sampling argument \cite{haussler} gives an \(\epsilon\)-net for these unions under any distribution on vertices. For completeness, if the first sample of \(n_h\) misses a union of mass at least \(\epsilon\), an independent sample hits it at at least \(\epsilon n_h/2\) positions with probability at least \(1/2\) by the binomial variance bound. Draw the combined sample and split its positions into the two halves uniformly. For a trace of size \(j\geq\epsilon n_h/2\), the probability that all its positions fall in the latter half is at most \(2^{-j}\). The trace bound and a union bound give a total failure probability less than one. Repeated sample points do not increase the number of traces.
+
+Apply finite minimax to the game whose payoff is adjacency from a vertex to a member of \(\mathcal F\). If every distribution on the members gives some vertex payoff greater than \(\epsilon\), some distribution on the vertices gives every member payoff greater than \(\epsilon\). The net then gives a set of at most \(n_h\) vertices hitting every member, contrary to the hypothesis.
+\end{proof}
+
+Fix \(\epsilon=1/32\) in the rest of this section. Let \(u\) be a vertex, \(P\subseteq N(u)\), and \(X\) a set anticomplete to \(u\), disjoint from \(\{u\}\cup P\), and covered by \(P\). An edge-pair configuration consists of two anticomplete edges in \(X\) with a designated endpoint of each adjacent to a common \(p\in P\). A star-pair configuration uses two anticomplete induced three-vertex stars in \(X\) with a common \(p\in P\) adjacent to both centers.
+
+\begin{lemma}[Deleting paired branches]\label{lem:paired}
+If \(G\) is \(\Tree\)-free, a deletion from \(X\) of chromatic cost at most \(n_4\) removes all edge-pair configurations. If \(G\) is \(\Bin\)-free, a deletion of chromatic cost at most \(n_6\) removes all star-pair configurations.
+\end{lemma}
+
+\begin{proof}
+In either case take the unions of the two edges or stars as the family in Lemma~\ref{lem:samples}. Fix a witnessing parent in \(P\) per union. If the family has no hitting set of the stated size, sample twice independently. Conditional on one sampled union and its parent, each of its at most seven vertices sees the other union with probability at most \(\epsilon\). The probability of an unwanted edge in either direction is at most \(14\epsilon<1\). In a successful outcome the unions are disjoint since every member of each union has a neighbor there. The parents are distinct, as each sees its own designated centers, and independent since they both see \(u\). Each parent misses the leaves of its own arms by triangle-freeness and the other union by sampling. Both unions miss \(u\). Thus joining both parent branches to \(u\) gives the corresponding forbidden tree. A hitting set exists, and deleting its open neighborhoods costs at most its size in colors. An empty configuration family requires no deletion.
+\end{proof}
+
+We record two comparisons of children of one \(p\in P\) in the surviving graph \(H\) on \(X\). For \(x,y\in N(p)\cap X\), their private neighbor sets in \(H\) are \(N_H(x)\setminus N_H(y)\) and \(N_H(y)\setminus N_H(x)\).
+
+If edge-pair configurations are absent, the private sets are complete to one another; an absent edge would give the forbidden pair. In this case \(p\) cannot have three children whose neighborhoods are pairwise incomparable by inclusion. Indeed for the three children \(x_1,x_2,x_3\) write \(U_a\) for vertices of \(H\) seeing just \(x_a\), and \(V_a\) for vertices seeing the other two but missing \(x_a\). At most one \(V_a\) is nonempty, since two different \(V_a\)'s are anticomplete by sharing a neighbor, yet are opposite private sets for the corresponding pair. For each \(a\) choose a different index \(b\) for which \(V_b\) is empty. The private set of \(x_a\) against \(x_b\) is \(U_a\cup V_b\), so \(U_a\ne\varnothing\). The three \(U_a\)'s are pairwise complete, giving a triangle.
+
+If star-pair configurations are absent, the bipartite graph of missing edges between the two private sets has no \(K_{2,2}\). In this case \(p\) cannot have three children for which each pair has both private sets of size at least five. In the same notation, at most one \(V_a\) can have size at least two. Thus each \(U_a\) has at least four vertices, by comparing \(x_a\) with a distinct index \(b\) with \(|V_b|\leq1\). Between any two \(U_a\)'s there is no missing \(K_{2,2}\). At most one vertex of \(U_1\) can have at most one neighbor in \(U_2\), since two such vertices would have two common nonneighbors in \(U_2\); likewise for \(U_3\). Some vertex of \(U_1\) therefore sees two vertices in each of the other sets. Those two pairs are anticomplete by triangle-freeness, a contradiction.
+
+In either situation choose representatives \(R\) in \(H\) as follows. Repeatedly select a vertex of largest degree in the full \(H\) among unassigned vertices. Assign it to itself, and assign to it each unassigned vertex sharing a parent in \(P\) with it for which one private set has size at most \(e\), where \(e=0\) in the edge case and \(e=4\) in the star case. Write \(\rho(y)\) for this assignment. Then
+\begin{equation}\label{eq:defect}
+ y\not\sim \rho(y),\qquad |N_H(y)\setminus N_H(\rho(y))|\leq e.
+\end{equation}
+The second assertion follows from the degree comparison. Every \(p\in P\) sees at most two representatives, by the respective three-child comparison.
+
+Assign \(l\) distinct parents to each vertex of \(R\) whenever at least \(l\) are available. Draw a directed conflict to another representative if one of those \(l\) parents sees it. Each vertex sends at most \(l\) conflicts, so the undirected conflict graph is \((2l+1)\)-colorable by the edge count in each induced subgraph. Within one conflict class the assigned parents see only their owners and cannot be shared. If a conflict class contains an induced \(\Skel\), attaching the designated parents as leaves to the four hubs gives \(\Tree\) for \(l=1\) and \(\Bin\) for \(l=2\). A conflict class containing \(\Tree\) with \(l=1\) instead gives \(\Bin\), by adding one more leaf at each hub. All added vertices are independent in \(P\), distinct, and miss the wrong tree vertices.
+
+\begin{proposition}\label{prop:localU}
+Every radius-two ball of a triangle-free \(\Tree\)-free graph is \((n_4+3F+2)\)-colorable.
+\end{proposition}
+
+\begin{proof}
+Take \(P=N(u)\) and \(X\) the second neighborhood of \(u\). Delete edge-pair configurations, choose representatives with \(e=0\), and use \(l=1\) to bound \(\chi(H[R])\leq3F\). In this case \(\rho\) is a graph homomorphism to \(H[R]\). For an edge \(yz\), \eqref{eq:defect} first gives the edge \(\rho(y)z\) and then \(\rho(y)\rho(z)\). Thus \(\chi(H)\leq3F\). Add the deletion and two colors for \(u\) and \(N(u)\).
+\end{proof}
+
+We need one more consequence in the star case. Under the notation above,
+\begin{equation}\label{eq:localR}
+\chi(H)\leq (1+9\cdot14^4)\chi(H[R])
+\qquad\text{in a \(\Bin\)-free host}.
+\end{equation}
+We give the proof to make explicit the role of \(R\). For \(y\notin R\), choose a witness \(p(y)\in P\) adjacent to both \(y,\rho(y)\). By \eqref{eq:defect} the graph of edges \(yz\) for which either \(y\) misses \(\rho(z)\) or \(z\) misses \(\rho(y)\) is 9-colorable. Indeed each vertex sends at most four defects and each induced subgraph has average degree at most eight. After removing \(R\), split by the defect colors and the representative colors from \(H[R]\). To prove \eqref{eq:localR}, it suffices to show that a part \(U\) with \(\chi(U)>14^4\) gives \(\Bin\). Assume this inequality for the remainder of the argument.
+
+In \(U\) label \(y\) by \(\rho(y)\). For each edge \(yz\) both cross-edges \(y\rho(z)\) and \(z\rho(y)\) exist. The labeling is proper since \(y\) misses its own representative. The representatives of \(U\) are stable, so every \(y\in U\) sees at most four of them by \eqref{eq:defect}. In particular every vertex of \(U\) has at most four neighbor labels.
+
+Fix a total label order. For \(W\subseteq U\), retain from each vertex all edges to its largest larger neighbor label in \(W\), directed toward that label. Denote the result by \(D(W)\). If every \(D(W)\) is 14-colorable, split by such a coloring four times, each time within the current parts. A vertex with any larger neighbor label loses its largest one at each split, so the final parts are stable. It remains to exclude the case \(\chi(D(W))>14\) for some \(W\).
+
+First discard vertices with in-degree or out-degree at most one in \(D(W)\), at cost at most six colors, by counting edges in each induced subgraph of each deleted class. Call the remainder \(W'\) and repeat those two deletions in \(D(W)[W']\), at another cost of at most six colors. More than two colors remain, giving a directed path \(a,c,b\) there. Take two in-neighbors of \(a\) and two out-neighbors of \(b\) in \(W'\), using them as leaves. The result \(S\) is a branch at \(c\) with hubs \(a,b\) and four leaves. Indeed the labels strictly increase from the left leaves to \(a,c,b\) and the right leaves. Each left leaf's largest larger neighbor label is \(\lambda(a)\), and those of \(a,c\) are \(\lambda(c),\lambda(b)\). These restrictions exclude all cross-edges beyond the path, and each leaf pair is stable.
+
+Let \(p_0=p(c)\). It misses \(a,b\) by triangle-freeness. For a left leaf \(v\), form a star at \(v\) using two in-neighbors in \(D(W)\), and a star at \(c\) using two out-neighbors there. These exist by membership in \(W'\). The largest larger label at each in-neighbor of \(v\) is \(\lambda(v)\), and at \(v\) it is \(\lambda(a)\). Thus their whole star misses the larger-label star at \(c\), whose leaves have label \(\lambda(b)\). If \(p_0\) saw \(v\), it would see the centers of two anticomplete stars. For a right leaf use its out-neighbors and the in-neighbors of \(c\); the largest-larger-label restrictions at \(c\) and its in-neighbors exclude every cross-edge in that order. Hence \(p_0\) only sees \(c\) in \(S\). Every vertex of \(S\) has two neighbors in \(H\), including its four leaves by membership in \(W'\).
+
+For each member of \(S\) fix an induced star in \(H\) centered there, and let \(Z\) be the union of their vertices. Delete from \(U\) the closed neighborhoods of \(Z\), the open neighborhood of \(p_0\), and all representative classes whose representative sees a vertex of \(S\) or \(p_0\). The cost is at most \(42+1+28+2\), by \(|Z|\leq21\), the four-representative bound for each member of \(S\), and the two-representative bound for \(p_0\). A star remains since \(\chi(U)>14^4\). Let \(x\) be its center. Both \(x,\rho(x)\) miss \(S\) and \(p_0\). The witness \(p(x)\) misses every \(s\in S\), since otherwise it sees the centers of the star at \(x\) and the fixed star at \(s\), which are anticomplete by deletion.
+
+Add to \(Z\) the star at \(x\) and one centered at \(\rho(x)\), possible by the degree comparison. Repeat the deletion from \(U\), additionally removing \(N(p(x))\), the representative classes seen by \(p(x)\) or \(x\), and the class of \(\rho(x)\). The total cost is at most \(54+2+28+2+2+4+1\). A star with center \(z\) remains. The pair \(z,\rho(z)\) misses \(S,p_0,p(x),x,\rho(x)\); the last nonedge between representatives follows from their stability. The witness \(p(z)\) misses \(S,x,\rho(x)\) by the anticomplete-star rule applied with the enlarged \(Z\). The three witnesses \(p_0,p(x),p(z)\) are distinct, by the neighborhoods deleted, and independent.
+
+Use \(p_0\) as root and \(c,u\) as parents. Below \(c\) keep \(S\). Below \(u\) use hubs \(p(x),p(z)\) with leaves \(x,\rho(x)\) and \(z,\rho(z)\). Within each leaf pair the vertices are independent because they share a witness, and their cross-edges were excluded. The witnesses miss the wrong leaves and \(S\), and the leaf pairs miss \(S,p_0\). The vertex \(u\) sees exactly the three witnesses among the selected vertices. These are precisely the edges of \(\Bin\). This contradiction proves \eqref{eq:localR}.
+
+\begin{theorem}\label{thm:common}
+In any triangle-free \(\Bin\)-free graph, the vertices different from \(u\) sharing at least two neighbors with \(u\) are \(n_6+5F(1+9\cdot14^4)\)-colorable.
+\end{theorem}
+
+\begin{proof}
+Use \(P=N(u)\) and take \(X\) to be the set in the assertion, which is anticomplete to \(u\) by triangle-freeness. Delete star-pair configurations. In \(H\) use \(l=2\) to bound \(\chi(H[R])\leq5F\), then apply \eqref{eq:localR}.
+\end{proof}
+
+\begin{corollary}\label{cor:equiv}
+A uniform bound on radius-two balls in triangle-free \(\Bin\)-free graphs is equivalent to a global constant chromatic bound for triangle-free \(\Tree\)-free graphs.
+\end{corollary}
+
+\begin{proof}
+If the global bound is \(F_{11}\), repeat the star-pair argument on the second neighborhood of \(u\). One designated parent per representative now gives \(\chi(H[R])\leq3F_{11}\), since any \(\Tree\) in one conflict class extends to \(\Bin\). Then \eqref{eq:localR} gives the ball bound \(n_6+3F_{11}(1+9\cdot14^4)+2\). In this argument \(F_{11}\) need only bound \(\Tree\)-free induced subgraphs of the particular ball.
+
+For the converse start with any triangle-free graph \(J\). Add a new vertex \(u\) and for each \(x\in V(J)\) add \(p_x\) adjacent just to \(u,x\). The resulting graph is triangle-free, is a ball of radius two about \(u\), and contains \(J\) as an induced subgraph. Any induced \(\Tree\) in \(J\) extends to \(\Bin\) by adding the four private \(p_x\)'s at its hubs. Conversely, suppose the augmented graph contains \(\Bin\). No \(p_x\) can be an internal nonroot vertex since its degree is two. The new vertex \(u\) has no degree-three neighbor and cannot occur in \(\Bin\), since every vertex of that tree has a degree-three neighbor. In particular no \(p_x\) can be the root, since its two neighbors include \(u\). All seven internal vertices are therefore in \(J\). Each hub \(x\in V(J)\) has at most one leaf outside \(J\), so retaining one leaf in \(J\) at each hub gives \(\Tree\). A bound for \(\Bin\)-free balls thus bounds all \(\Tree\)-free \(J\).
+\end{proof}
+
+\section{The singleton reach layer}\label{sec:singleton}
+
+From now on the host is triangle-free and \(\Tree\)-free, hence also \(\Bin\)-free. Fix \(s\geq3\) and a separated original packing, and let \(F_2=n_4+3F+2\). Let \(Y\) be a set in the distance-two layer. Every fiber of a specified reachable core is \(2sF_2\)-colorable by Proposition~\ref{prop:localU}, using the balls about the \(2s\) core vertices. When the route to the core ends at a specified vertex, one radius-two ball suffices.
+
+\begin{theorem}[Singleton reach]\label{thm:singleton}
+For every \(s\geq3\) there is \(B_s\) bounding the chromatic number of the vertices in the distance-two layer with exactly one reachable core, for any separated packing of \(K_{s,s}\)'s.
+\end{theorem}
+
+\begin{proof}
+Label those vertices by their reachable core. Split them by the color of a chosen route port in an \(A_s\)-coloring from Theorem~\ref{thm:core} and by the number of its chosen core neighbor, from \(1\) to \(2s\). Split further by a coloring of individual label classes with a reused \(2sF_2\)-palette. In each resulting induced graph \(H\), the labeling is proper and we have a fixed stable port color and a marked vertex \(c_i\) per original core. For \(y\in V(H)\), let \(P(y)\) be the set of all compatible ports seeing \(y,c_{\lambda(y)}\), and choose \(r(y)\in P(y)\). These ports are independent. A port of label \(i\) misses every vertex of \(Y\) of another label, since that vertex has just one reachable core. If it sees a vertex of its label in \(H\), it belongs to that vertex's port set as well. All \(Y\) misses all original cores.
+
+There is no rainbow induced \(P_7\) in \(H\). On such a path take its midpoint and neighbors as root and parents. The path gives one arm below each parent, and the port and mark of each parent give the second. The ports see only the intended path vertices by label separation, and the two distinct cores supply just the intended leaves. This is \(\Tree\).
+
+Choose a maximal family of rainbow \(K_{d,d}\)'s with mutual distance at least three in \(H\), for \(d\geq4\). Require that each label occur at most twice, and that two occurrences \(q,q'\) have \(P(q)\cap P(q')=\varnothing\). We bound the parts of \(H\) relative to this family.
+
+\paragraph{The closed neighborhoods.}
+Split the family into \(2d+1\) subfamilies with disjoint labels, since each biclique shares labels with at most \(2d\) others. In a subfamily, an outside vertex \(x\) touching \(q\) in \(Q\) gets a branch below \(q\): give \(q\) its old arm through \(r(q),c_{\lambda(q)}\), and use an opposite-side hub \(v\) of \(Q\) with leaf \(r(v)\). Choose \(\lambda(v)\ne\lambda(x)\). Then \(x\) misses \(v\) by triangle-freeness and both ports by their labels. The two witness ports are independent and miss the other hub or parent by the distinct labels, and \(r(v)\) misses the old mark of \(q\). Thus contacts to two pieces would give two anticomplete branches and hence \(\Tree\).
+
+For an outside contact \(x\) choose \(q(x)\) in its unique touched piece and set \(\mu(x)=\lambda(q(x))\). At a crossing edge \(xy\) failing \eqref{eq:mark}, use the branch above at \(x\), choosing \(v\) to additionally avoid \(\lambda(y)\). Under \(y\) use hub \(q(y)\) with leaf \(r(q(y))\) and hub \(r(y)\) with leaf \(c_{\lambda(y)}\). The witness owners \(q(x),v,q(y),y\) have distinct labels. The root \(x\) misses \(q(y)\) by its unique piece contact and misses \(r(q(y))\) by the failed equality. It misses \(r(y)\) by its edge with \(y\). The vertex \(y\) misses the first piece and its ports by the unique contact and label choices. The two pieces are anticomplete, the witnesses are independent, and all old marks are missed by \(Y\). The labels permit just the intended adjacencies from the witnesses to the used core vertices and the selected vertices in \(Y\). This gives \(\Tree\). The coloring rule \eqref{eq:mark} with \(j=7\) now gives \(98d\) colors for contacts in each subfamily, as contacts to one piece are \(2d\)-colorable. Add two colors for the pieces. The total cost over the subfamilies is \((2d+1)(2+98d)\).
+
+\paragraph{A common port with a packing vertex.}
+Outside the closed neighborhoods, the vertices \(x\) sharing a port \(p\in P(x)\cap P(q)\) with some packing vertex \(q\) use at most ten colors. Otherwise take a rainbow induced \(x,y,z,t\) from this set by Lemma~\ref{lem:rainbow4}. Use root \(x\) and parents \(p,y\). Under \(p\) use hub \(q\) with an opposite-side leaf \(v\) from its piece avoiding \(\lambda(y)\), and hub \(c_{\lambda(x)}\) with an opposite-side leaf in that old core. Under \(y\) use hub \(z\) with leaf \(t\), and hub \(r(y)\) with leaf \(c_{\lambda(y)}\). The shared port sees \(x,q\), misses \(v,y,z,t\) by labels, and misses its core leaf by triangle-freeness at its mark. The path is far from the piece, and \(r(y)\) misses both piece vertices by labels. The two ports are independent and each misses the other's old core. All Y vertices miss both cores. This is \(\Tree\).
+
+Delete this part. Every remaining vertex has a port set disjoint from the port set of every packing vertex. This disjointness is meaningful even on repeated labels, since all compatible ports of one label see the same mark and have the same selected port color.
+
+\paragraph{Labels used twice.}
+This residual part uses at most two colors. If \(x\) of a twice-used label has neighbors \(y,z\) of distinct labels in the same part, take the two occurrences \(q,q'\) of \(\lambda(x)\) in the packing. Choose \(p\in P(x)\), \(p_1\in P(q)\), \(p_2\in P(q')\). All are distinct and see \(c_{\lambda(x)}\). Use \(p\) as root and \(x,c_{\lambda(x)}\) as parents. Below \(x\) use \(y,z\) with leaves \(r(y),r(z)\); below the mark use \(p_1,p_2\) with leaves \(q,q'\). The three port sets for the repeated label are pairwise disjoint, so each of \(p,p_1,p_2\) meets just its own vertex in \(\{x,q,q'\}\). The root misses \(y,z\) by label separation, and \(r(y),r(z)\) miss the wrong hubs and the mark by their distinct labels. The two occurrences are in anticomplete pieces and miss \(x,y,z\), which are outside the closed neighborhoods. All ports are independent, and \(y,z\) are nonadjacent by triangle-freeness at \(x\). Thus the copy is \(\Tree\). In its absence each vertex sees at most one label here, and coloring by whether a vertex sees a larger label yields two colors.
+
+\paragraph{Distance at least three.}
+After these deletions each used label of a residual vertex has at most one prior occurrence. A rainbow biclique at distance at least three from all pieces could be added, since any second occurrences have disjoint port sets. By maximality and the absence of a rainbow \(P_7\), this part costs at most \(m_7(d)-1\).
+
+\paragraph{Distance two.}
+Let \(Z\) be the remainder. Use Lemma~\ref{lem:outer} with \(r=1\), with \(W\) the vertices adjacent to the packing. To verify the premise assume an induced path \(p,x,y,z\) and a candidate leaf \(a\) as there. Use \(x\) as root and \(p,y\) as parents. Below \(p\) use hub \(v\) in a touched biclique, with an opposite-side leaf \(v'\) avoiding \(\lambda(p),\lambda(y)\), and use the old arm at \(p\). Below \(y\) use \(z\) with leaf \(a\), and the old arm at \(y\).
+
+The two old marks are in distinct cores. The port \(r(y)\) misses \(v\) even if their owner labels coincide, since otherwise \(r(y)\in P(y)\cap P(v)\). It misses \(v'\) by the label choice. The port \(r(p)\) misses \(v\) by properness at \(pv\), and \(v'\) by choice. The vertex \(p\) misses \(v'\) by triangle-freeness, and the piece vertices miss \(Z\). Among \(p,x,y,z,a\) the path and the leaf edge are the only edges, since \(a\) misses \(p,x\) by hypothesis and \(y\) by triangle-freeness at \(z\). The two selected witness ports see only their intended vertices among these five by the avoided labels and properness along the path. They miss one another and each other's old mark. All vertices from \(Y\), including the piece vertices, miss both old cores. Thus this is \(\Tree\), proving the premise. This part costs at most \(L_1\).
+
+The sum for \(H\) is bounded by
+\[
+(2d+1)(2+98d)+10+2+m_7(d)-1+L_1.
+\]
+Fixing \(d=4\) and multiplying by \(A_s(2s)(2sF_2)\) gives a possible \(B_s\).
+\end{proof}
+
+\section{Reach lists and bounded reach}\label{sec:lists}
+
+Keep the original cores, fix one stable port color and one numbered mark \(c_i\) per core, and let \(P_i\) consist of these ports touching \(c_i\). For \(y\in Y\) write \(I(y)=\{i:N(y)\cap P_i\ne\varnothing\}\). These are reach lists in the graph restricted to \(Y\), the listed cores and the selected ports. We call \(i\) private to \(y\) against \(z\) if \(i\in I(y)\setminus I(z)\).
+
+\begin{theorem}[Five-list bound]\label{thm:five}
+For each \(i\), there is a union \(T_i\) of at most five reach lists containing \(i\) such that \(|I(y)\setminus T_i|\leq1\) whenever \(i\in I(y)\).
+\end{theorem}
+
+\begin{proof}
+If \(y,z\) have a common port \(p\in P_i\) and both have at least two private labels against the other, use \(p\) as root and \(y,z\) as parents. Give each parent two arms through private-label ports and their marks. All four labels are distinct and different from \(i\), since \(i\in I(y)\cap I(z)\). The parents are independent neighbors of \(p\), and \(p\) misses the other ports by independence and their marks by distance-three separation of the cores. Each port misses the wrong parent by privacy and the wrong mark by its sole core. All vertices of \(Y\) miss the cores. This gives \(\Tree\).
+
+For a fixed \(i\), choose a largest list containing \(i\). Repeatedly choose a largest eligible list containing \(i\) and with at least two labels outside the union of earlier choices. Sizes are nonincreasing because the sets of eligible lists shrink. For any two chosen vertices, the later list has at least two labels outside the earlier one, and by the sizes the reverse difference also has at least two. Hence their neighborhoods in \(P_i\) are disjoint by the previous paragraph.
+
+If there are six choices, there is an independent triple among their vertices by triangle-freeness. Indeed, a vertex has either three neighbors, which form a stable triple, or three nonneighbors, two of which are nonadjacent. Let \(y\) be latest in this triple, and \(z,z'\) the earlier two. Choose \(j,k\) from \(I(y)\) outside both earlier lists. Use a port \(p\in P_i\) at \(y\) as root, with parents \(y,c_i\). Below \(y\) put the arms via labels \(j,k\), with their old marks as leaves. Below \(c_i\) put ports at \(z,z'\) from \(P_i\), with \(z,z'\) as their leaves. The neighborhoods of the three vertices in \(P_i\) are disjoint, so their \(i\)-ports see only their designated vertices. Labels \(j,k\) are absent from \(I(z),I(z')\) and different from \(i\). All ports are independent, the three \(Y\)-vertices are independent, and the cores are anticomplete and missed by \(Y\). Each port touches only its own core. Thus this is \(\Tree\), a contradiction. At termination the union of the chosen lists has the required property.
+\end{proof}
+
+\begin{corollary}\label{cor:twoReduction}
+If the reach lists in this palette have size at most \(b\), the labels can be split into \(10b+1\) classes such that every list meets each class in at most two labels.
+\end{corollary}
+
+\begin{proof}
+Direct an auxiliary edge from \(i\) to each other label in \(T_i\), of out-degree at most \(5b\). Its underlying graph is \((10b+1)\)-colorable by counting edges in induced subgraphs. If a list had three labels of one color, for each of them the other two would be outside its \(T_i\), a contradiction.
+\end{proof}
+
+\begin{theorem}[Exact-two reach]\label{thm:two}
+In the stable palette with fixed marks, the vertices \(Y\) with \(|I(y)|=2\) are \(4F_2^2(1023+3280)\)-colorable.
+\end{theorem}
+
+\begin{proof}
+If \(y,z\) are neighbors of one \(x\in Y\) with disjoint lists, use \(x\) as root, \(y,z\) as parents, and their four arms via their lists. Each port misses the wrong parent by disjointness and the root by triangle-freeness. The parents are independent, the palette is stable, and the four distinct cores supply only the corresponding leaves. This gives \(\Tree\). Thus all lists on any open neighborhood pairwise intersect.
+
+A pairwise intersecting family of pairs either shares one label or consists of the three pairs of a triple, with repetitions allowed. Indeed, in the absence of a common element, two distinct pairs \(\{a,b\},\{a,c\}\) force the presence of \(\{b,c\}\), and any pair meeting all three is contained in \(\{a,b,c\}\).
+
+\paragraph{Intersecting-list edges.}
+In the graph containing only edges with intersecting endpoint lists, the closed neighborhood lists pairwise intersect. For vertices with a common label \(f(x)\) of their closed neighborhood, an edge \(xy\) has both \(f(x),f(y)\) in \(I(x)\cap I(y)\). If the two differ then \(I(x)=I(y)\). Color edges of equal \(f\) by a reused \(F_2\)-color palette over the corresponding core-marker fibers. Color edges of different \(f\) by a separate reused \(F_2\)-palette on identical-list classes. These bounds hold because vertices reaching a fixed mark lie in its radius-two ball. The product uses \(F_2^2\) colors. For the other vertices let \(T(x)\) be the triple of labels on the closed neighborhood. An edge of distinct lists has \(I(x)\cup I(y)\) a triple lying in both \(T(x),T(y)\), which therefore agree. Color these edges by a reused \(3F_2\)-palette on triple classes, each contained in three radius-two balls. The identical-list edges cost another factor \(F_2\). Taking the two types separately gives \(4F_2^2\) colors for intersecting-list edges.
+
+\paragraph{An ordered path certificate.}
+In any resulting color class all host edges of \(Y\) have disjoint endpoint lists. Suppose it contains an induced path \(x_0,\dots,x_8\) with strictly increasing minimum labels \(m_i=\min I(x_i)\), in some fixed total order. Write \(M_i\) for the other label. Lists two steps apart intersect, so \(M_i\in I(x_{i+2})\) for \(i\leq6\). A repeated label occurs only at one parity and persists at every intermediate position of that parity. To see this, a label cannot recur after it has been a minimum. At any earlier position where the label is the maximum, it propagates two steps forward. An occurrence at the opposite parity would therefore be consecutive to one of these propagated occurrences, impossible. All lists are distinct by the strict minima.
+
+A contact at \(i\in\{3,5\}\) means a port \(p\) sees \(x_i\) and a vertex two steps to one side. Reflect the path if necessary in the next two constructions so the contact is to \(x_{i+2}\). Put \(a=\lambda(p)\), the shared label. If \(p\) also sees \(x_{i-2}\), use \(p\) as root, with parents \(x_{i-2},x_{i+2}\). Each parent uses an old arm via its off-\(a\) label, and a second hub at its outward neighbor \(x_{i-3}\) or \(x_{i+3}\). At each outward hub take a port as leaf, choosing its label absent from the other outward hub's list. These choices exist by distinctness of lists. The two off-\(a\) labels differ, so the ports of the old arms miss the other parent, and their marked leaves are in distinct cores different from \(a\). By parity, the outward hubs miss \(p\) and the old-arm ports, and the outward leaf ports miss both parents and the two old marks. Private choices exclude cross-edges to the opposite outward hub. All ports are stable, and the only edges among the selected \(Y\) vertices are their intended path edges. The root touches only core \(a\), which is unused. Thus this is \(\Tree\).
+
+If \(p\) misses \(x_{i-2}\), use \(x_i\) as root with parents \(p,x_{i-1}\). Under \(p\) use \(c_a\) with an opposite-side core leaf, and \(x_{i+2}\) with a port leaf whose label is in \(I(x_{i+2})\setminus I(x_i)\). Under \(x_{i-1}\) use \(x_{i-2},x_{i-3}\) as one arm, and use an old arm with label in \(I(x_{i-1})\setminus I(x_{i-3})\). The port leaf at \(x_{i+2}\) misses \(x_i\) by choice, and \(x_{i-2}\) by continuity within its parity, since otherwise its label would occur at \(x_i\). It misses the other Y vertices by parity, and misses the old core vertices by label. The port at \(x_{i-1}\) misses \(x_{i-3}\) by choice, and the even-offset vertices by parity. The parent \(p\) misses \(x_{i-2}\) by assumption and the opposite parity by labels. It misses the chosen leaf of \(c_a\) by triangle-freeness, and the other core leaf by label. The path is induced, both used cores are distinct and missed by \(Y\), and all ports are stable. These are precisely the edges of \(\Tree\). Both constructions use only the parity, continuity and distinct-list properties, so reflection is allowed.
+
+If there are no contacts at either \(3\) or \(5\), use the seven-vertex segment \(x_1,\dots,x_7\). At its parents \(x_3,x_5\) add old arms of labels \(m_3\) and any label in \(I(x_5)\setminus I(x_1)\), respectively. The first port misses \(x_1\) by absence of contact, \(x_2\) by parity, and all later path vertices by the increasing minima. The second port misses \(x_1\) by choice, \(x_3,x_7\) by absence of contact, and the other path vertices by parity. The ports are stable and their labels differ since \(m_5>m_3\), giving two separate core leaves. Thus this also gives \(\Tree\), proving that the ordered path is forbidden.
+
+\paragraph{Forcing the ordered path.}
+In a fixed induced disjoint-list color class, split by the two types of pairwise intersecting families of \emph{open} neighbor lists. In the common-label part choose \(g(x)\) from all neighbor lists of \(x\); isolated vertices may receive an extra label. For edges \(xy\), \(g(x)\notin I(x)\) since all neighbor lists are disjoint from \(I(x)\), while \(g(y)\in I(x)\). The \(g\)-labeling is therefore proper, and each vertex sees at most two such labels. If its chromatic number exceeds \(R_{11}(2)=1023\), the forward shortest-path argument in Section~\ref{sec:tools} gives an induced path on eleven vertices with increasing \(g\)-labels. At an internal vertex its list consists exactly of the two \(g\)-labels of its neighbors on the path. The nine internal vertices have increasing minima, giving the forbidden certificate.
+
+In the triple part label each vertex by the minimum of its list. This is proper, and all the neighbor lists of a vertex lie within one triple, so it has at most three neighbor labels. Chromatic number greater than \(R_9(3)=3280\) gives an induced path on nine vertices with increasing minima, by the same argument. Thus the disjoint-list class uses at most \(1023+3280\) colors, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Cover the indicated layer by the \(A_s(2s)\) choices of port color and numbered core mark, retaining the vertices with a nonempty list for the chosen palette. A vertex with a route is in at least one such set. In each palette all lists have size at most \(b\). Apply Corollary~\ref{cor:twoReduction}. For a label color restrict the induced host to \(Y\), the cores of that color and the corresponding selected ports. The packing is still separated and the reach lists are precisely the intersections of the previous lists with the label color, because \(Y\) misses all cores and the retained ports touch just their own core. The nonempty lists have size one or two, colored by Theorems~\ref{thm:singleton} and \ref{thm:two}. Taking the union over label colors and palettes gives the explicit choice
+\[
+ C_{s,b}=A_s(2s)(10b+1)
+       \bigl[B_s+4F_2^2(1023+3280)\bigr].
+\]
+\end{proof}
+
+\section{Thinning the original packing}\label{sec:log}
+
+\begin{proof}[Proof of Theorem~\ref{thm:log}]
+Fix \(s=3\), and take a maximal separated packing. Its closed neighborhoods cost at most \(A_s\), and the vertices at distance at least three from every core cost at most \(D_s\) by the biclique-exclusion bound, since a biclique there could be added. If the packing is empty the latter bound applies to the whole graph.
+
+Bucket the remaining distance-two vertices by reach-list sizes in \([a,2a)\) for powers of two \(a\). Independently retain each original core with probability \(1/(4a)\). A vertex in this bucket with list size \(k\) reaches exactly one retained core with probability
+\[
+ \frac{k}{4a}\left(1-\frac{1}{4a}\right)^{k-1}
+ \ \geq\ \frac14\left(1-\frac{k-1}{4a}\right)\ \geq\ \frac18 .
+\]
+All successful vertices in one trial lie in the singleton reach layer for the retained subpacking, so are \(B_s\)-colorable. This does not require maximality of the retained family. After \(t=1+\lceil 8\ln n\rceil\) independent trials, the probability any given vertex is missed is less than \(1/n\), since \((7/8)^t<e^{-t/8}\). By the union bound some trials cover the entire bucket. Thus
+\[
+ \chi(G)\leq A_s+D_s+B_s(1+\lfloor\log_2 n\rfloor)(1+\lceil8\ln n\rceil).
+\]
+This proves the claimed estimate.
+\end{proof}
+
+The same sampling gives a fractional bound of \(8B_s\) for a single bucket. For each outcome choose a coloring of its successful set and assign each of its color classes weight eight times that outcome's probability. The total weight is at most \(8B_s\), and the weight covering any vertex is at least one. The ordinary estimate uses the explicit finite cover of each bucket.
+
+By the quantitative statement in Corollary~\ref{cor:equiv}, Theorem~\ref{thm:log} also gives \(\chi(B_2(u))=O((1+\ln n)^2)\) in any \(n\)-vertex triangle-free \(\Bin\)-free graph. The bound for \(\Tree\)-free induced subgraphs of that ball may be evaluated at order \(n\).
+
+\section{Limitations and further questions}
+
+The bound \(C_{s,b}\) controls the layer for every fixed reach cap \(b\). The argument gives no uniform bound for the part whose reach grows without bound. Even when branches at individual vertices are available, using two at a common root requires the ports to miss the opposite parents and requires their chosen core leaves to remain distinct. The list reductions in Section~\ref{sec:lists} address these conditions under bounded reach. The thinning argument pays for the number of size buckets and the number of trials per bucket. Proving a uniform chromatic bound for unbounded reach would remove both losses in the global \(\Tree\) problem. The global constant bounds for \(\Tree\) and \(\Bin\) remain open in this manuscript.
+
+\paragraph{Acknowledgment of AI assistance.}
+OpenAI Codex assisted with literature searches, proof reconstruction and checking, and preparation of the \LaTeX\ manuscript. This version is a research preprint. The accompanying audits record the scope and limits of the verification.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
